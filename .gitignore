@@ -1,0 +1,8 @@
+# Never commit module texts: many are copyrighted. Only reports derived from them.
+corpus/
+reports/.survey/
+reports/.candidates
+schema/.cw-latest-local.xsd
+*.osis.xml
+!tests/**/*.osis.xml
+reports/corpus-files.txt
