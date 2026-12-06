@@ -323,7 +323,8 @@
 			<xs:element name="index" type="indexCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
-		<xs:attribute name="href" type="xs:string" use="required"/>
+		<!-- 2.1.2: E6 -->
+		<xs:attribute name="href" type="xs:anyURI" use="required"/>
 		<xs:attributeGroup ref="globalWithType"/>
 	</xs:complexType>
 	<xs:complexType name="abbrCT" mixed="true">
