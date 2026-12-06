@@ -952,8 +952,8 @@
 		<xs:attribute name="TEIform" fixed="name"/>
 	</xs:complexType>
 	<xs:complexType name="noteCT" mixed="true">
+<!-- 2.1.2: E8 nested notes may appear anywhere in a note, not only first -->
 		<xs:sequence>
-			<xs:element name="note" type="noteCT" minOccurs="0" maxOccurs="unbounded"/>
 			<xs:choice minOccurs="0" maxOccurs="unbounded">
 				<xs:element name="a" type="aCT"/>
 				<xs:element name="abbr" type="abbrCT"/>
@@ -973,6 +973,8 @@
 				<xs:element name="milestoneEnd" type="milestoneEndCT"/>
 				<xs:element name="milestoneStart" type="milestoneStartCT"/>
 				<xs:element name="name" type="nameCT"/>
+<!-- 2.1.2: E8 -->
+				<xs:element name="note" type="noteCT"/>
 				<xs:element name="p" type="pCT"/>
 				<xs:element name="q" type="qCT"/>
 				<xs:element name="rdg" type="rdgCT"/>
