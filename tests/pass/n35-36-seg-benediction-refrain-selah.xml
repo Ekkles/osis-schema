@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- #35-36: must validate -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1">
+      <verse osisID="Gen.1.1"><seg type="benediction">b</seg><seg type="refrain">r</seg><seg type="selah">Selah</seg></verse>
+    </chapter></div>
+  </osisText>
+</osis>

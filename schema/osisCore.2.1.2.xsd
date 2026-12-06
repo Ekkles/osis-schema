@@ -1937,8 +1937,14 @@
 	<xs:simpleType name="osisSegs">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="alluded"/>
+<!-- 2.1.2: #35, #36 -->
+			<xs:enumeration value="benediction"/>
 			<xs:enumeration value="keyword"/>
 			<xs:enumeration value="otPassage"/>
+<!-- 2.1.2: #35, #36 -->
+			<xs:enumeration value="refrain"/>
+<!-- 2.1.2: #35, #36 -->
+			<xs:enumeration value="selah"/>
 			<xs:enumeration value="verseNumber"/>
 		</xs:restriction>
 	</xs:simpleType>
