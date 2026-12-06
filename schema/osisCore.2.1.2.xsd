@@ -442,6 +442,9 @@
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
 		<xs:attribute name="role" type="tableRole" use="optional" default="data"/>
 		<xs:attribute name="align" type="osisCellAlign" use="optional"/>
+<!-- 2.1.2: #41 cells spanning rows and columns -->
+		<xs:attribute name="rows" type="xs:positiveInteger" use="optional"/>
+		<xs:attribute name="cols" type="xs:positiveInteger" use="optional"/>
 		<xs:attributeGroup ref="globalWithType"/>
 		<xs:attribute name="TEIform" fixed="cell"/>
 	</xs:complexType>
