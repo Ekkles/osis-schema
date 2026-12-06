@@ -1833,6 +1833,12 @@
 	</xs:simpleType>
 	<xs:simpleType name="osisNames">
 		<xs:restriction base="xs:string">
+<!-- 2.1.2: #37 (sex attribute still to design) -->
+<!-- 2.1.2: #37 (sex attribute still to design) -->
+			<xs:enumeration value="book"/>
+<!-- 2.1.2: #37 (sex attribute still to design) -->
+			<xs:enumeration value="calendric"/>
+			<xs:enumeration value="ethnic"/>
 			<xs:enumeration value="geographic"/>
 			<xs:enumeration value="holiday"/>
 			<xs:enumeration value="nonhuman"/>
