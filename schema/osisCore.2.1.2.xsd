@@ -1741,6 +1741,14 @@
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="acrostic"/>
 			<xs:enumeration value="bold"/>
+<!-- 2.1.2: #30 -->
+			<xs:enumeration value="caps"/>
+<!-- 2.1.2: #30 -->
+<!-- 2.1.2: #30 -->
+			<xs:enumeration value="dashed-underline"/>
+			<xs:enumeration value="dotted-underline"/>
+<!-- 2.1.2: #30 -->
+			<xs:enumeration value="drop-caps"/>
 			<xs:enumeration value="emphasis"/>
 			<xs:enumeration value="illuminated"/>
 			<xs:enumeration value="italic"/>
