@@ -1483,6 +1483,8 @@
 		<xs:attribute name="POS" type="osisGenType" use="optional"/>
 		<xs:attribute name="src" type="xs:string" use="optional"/>
 		<xs:attribute name="xlit" type="xs:string" use="optional"/>
+<!-- 2.1.2: #42 (scheme declaration in work still to design) -->
+		<xs:attribute name="phonetic" type="xs:string" use="optional"/>
 		<xs:attributeGroup ref="globalWithType"/>
 		<xs:attribute name="TEIform" fixed="w"/>
 	</xs:complexType>
