@@ -607,7 +607,9 @@
 			<xs:element name="w" type="wCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
-		<xs:attributeGroup ref="globalWithType"/>
+		<!-- 2.1.2: #38 -->
+		<xs:attribute name="type" type="divineNameType" use="optional"/>
+		<xs:attributeGroup ref="globalWithoutType"/>
 	</xs:complexType>
 	<xs:complexType name="figureCT">
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
@@ -1584,6 +1586,16 @@
 	</xs:simpleType>
 	<xs:simpleType name="eventType">
 		<xs:union memberTypes="osisEvents attributeExtension"/>
+	</xs:simpleType>
+<!-- 2.1.2: #38 -->
+	<xs:simpleType name="divineNameType">
+		<xs:union memberTypes="osisDivineNames attributeExtension"/>
+	</xs:simpleType>
+	<xs:simpleType name="osisDivineNames">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="added"/>
+			<xs:enumeration value="normal"/>
+		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="hiType">
 		<xs:union memberTypes="osisHi attributeExtension"/>
