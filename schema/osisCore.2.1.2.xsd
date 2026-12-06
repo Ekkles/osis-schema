@@ -995,46 +995,51 @@
 		<xs:attribute name="TEIform" fixed="note"/>
 	</xs:complexType>
 	<xs:complexType name="pCT" mixed="true">
-		<xs:choice minOccurs="0" maxOccurs="unbounded">
-			<xs:element name="a" type="aCT"/>
-			<xs:element name="abbr" type="abbrCT"/>
-			<xs:element name="catchWord" type="catchWordCT"/>
-			<xs:element name="chapter" type="chapterCT"/>
-			<xs:element name="closer" type="closerCT"/>
-			<xs:element name="date" type="dateCT"/>
-			<xs:element name="divineName" type="divineNameCT"/>
-			<xs:element name="figure" type="figureCT"/>
-			<xs:element name="foreign" type="foreignCT"/>
-			<xs:element name="hi" type="hiCT"/>
-			<xs:element name="index" type="indexCT"/>
-			<xs:element name="inscription" type="inscriptionCT"/>
-			<xs:element name="lb" type="lbCT"/>
-			<xs:element name="lg" type="lgCT"/>
-			<xs:element name="list" type="listCT"/>
-			<xs:element name="mentioned" type="mentionedCT"/>
-			<xs:element name="milestone" type="milestoneCT"/>
-			<xs:element name="milestoneEnd" type="milestoneEndCT"/>
-			<xs:element name="milestoneStart" type="milestoneStartCT"/>
-			<xs:element name="name" type="nameCT"/>
-			<xs:element name="note" type="noteCT"/>
-			<xs:element name="q" type="qCT"/>
-			<xs:element name="rdg" type="rdgCT"/>
-			<xs:element name="rdgGrp" type="rdgGrpCT"/>
-			<xs:element name="reference" type="referenceCT"/>
-			<xs:element name="salute" type="saluteCT"/>
-			<xs:element name="seg" type="segCT"/>
-			<xs:element name="signed" type="signedCT"/>
-			<xs:element name="speaker" type="speakerCT"/>
-			<xs:element name="speech" type="speechCT"/>
-			<xs:element name="table" type="tableCT"/>
-			<xs:element name="title" type="titleCT"/>
-			<xs:element name="transChange" type="transChangeCT"/>
-			<xs:element name="verse" type="verseCT"/>
-			<xs:element name="w" type="wCT"/>
-		</xs:choice>
-		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
-		<xs:attributeGroup ref="globalWithType"/>
-		<xs:attribute name="TEIform" fixed="p"/>
+<!-- 2.1.2: #23 p is milestoneable -->
+		<xs:complexContent mixed="true">
+			<xs:extension base="milestoneable">
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element name="a" type="aCT"/>
+					<xs:element name="abbr" type="abbrCT"/>
+					<xs:element name="catchWord" type="catchWordCT"/>
+					<xs:element name="chapter" type="chapterCT"/>
+					<xs:element name="closer" type="closerCT"/>
+					<xs:element name="date" type="dateCT"/>
+					<xs:element name="divineName" type="divineNameCT"/>
+					<xs:element name="figure" type="figureCT"/>
+					<xs:element name="foreign" type="foreignCT"/>
+					<xs:element name="hi" type="hiCT"/>
+					<xs:element name="index" type="indexCT"/>
+					<xs:element name="inscription" type="inscriptionCT"/>
+					<xs:element name="lb" type="lbCT"/>
+					<xs:element name="lg" type="lgCT"/>
+					<xs:element name="list" type="listCT"/>
+					<xs:element name="mentioned" type="mentionedCT"/>
+					<xs:element name="milestone" type="milestoneCT"/>
+					<xs:element name="milestoneEnd" type="milestoneEndCT"/>
+					<xs:element name="milestoneStart" type="milestoneStartCT"/>
+					<xs:element name="name" type="nameCT"/>
+					<xs:element name="note" type="noteCT"/>
+					<xs:element name="q" type="qCT"/>
+					<xs:element name="rdg" type="rdgCT"/>
+					<xs:element name="rdgGrp" type="rdgGrpCT"/>
+					<xs:element name="reference" type="referenceCT"/>
+					<xs:element name="salute" type="saluteCT"/>
+					<xs:element name="seg" type="segCT"/>
+					<xs:element name="signed" type="signedCT"/>
+					<xs:element name="speaker" type="speakerCT"/>
+					<xs:element name="speech" type="speechCT"/>
+					<xs:element name="table" type="tableCT"/>
+					<xs:element name="title" type="titleCT"/>
+					<xs:element name="transChange" type="transChangeCT"/>
+					<xs:element name="verse" type="verseCT"/>
+					<xs:element name="w" type="wCT"/>
+				</xs:choice>
+				<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
+				<xs:attributeGroup ref="globalWithType"/>
+				<xs:attribute name="TEIform" fixed="p"/>
+			</xs:extension>
+		</xs:complexContent>
 	</xs:complexType>
 	<xs:complexType name="qCT" mixed="true">
 		<xs:complexContent mixed="true">
@@ -1595,6 +1600,8 @@
 			<xs:enumeration value="foreign"/>
 			<xs:enumeration value="l"/>
 			<xs:enumeration value="lg"/>
+<!-- 2.1.2: #23 -->
+			<xs:enumeration value="p"/>
 			<xs:enumeration value="q"/>
 			<xs:enumeration value="salute"/>
 			<xs:enumeration value="seg"/>
