@@ -37,3 +37,12 @@ in this repository.
 - `http://www.bibletechnolgologies.net/OSIS/osisCore.2.1.xsd` (2 files) — the manual's misspelling, copied into real modules
 - `osisCore.2.1.1.xsd` (relative), `file:../osisCore.2.0_UBS_SIL_BestPractice.xsd`, or none
 None point at crosswire.org.
+
+## Re-run against the 2.1.2 working schema (6 December 2026, after the compatible fixes)
+| | cw-latest | 2.1.2 (main) |
+| --- | --- | --- |
+| Valid files (of 31 well-formed) | 19 | 20 |
+| XSD errors | 67,359 | 33,896 |
+| Files valid before, invalid now | — | 0 |
+
+The paragraph-marker fix (E10) takes LEB and the three WEB editions from about 9,300–10,200 errors each to 1,189. What remains in each is a stray `<chapter eID="…"/>` inside the last verse of every chapter, although the chapters are written as containers: a defect in the files, not the schema. One file became valid through #6 (`work` children in any order).
