@@ -1621,7 +1621,8 @@
 		<xs:union memberTypes="osisLanguageUsage attributeExtension"/>
 	</xs:simpleType>
 	<xs:simpleType name="lineType">
-		<xs:union memberTypes="osisLine attributeExtension xs:string"/>
+		<!-- 2.1.2: #8 BREAKING custom values need x- -->
+		<xs:union memberTypes="osisLine attributeExtension"/>
 	</xs:simpleType>
 		<xs:simpleType name="lineGroupType">
 		<xs:union memberTypes="osisLineGroup attributeExtension xs:string"/>
