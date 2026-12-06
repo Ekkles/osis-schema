@@ -1542,6 +1542,8 @@
 	<xs:simpleType name="calendar">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="Chinese"/>
+<!-- 2.1.2: #33 -->
+			<xs:enumeration value="Ethiopian"/>
 			<xs:enumeration value="Gregorian"/>
 			<xs:enumeration value="Islamic"/>
 			<xs:enumeration value="ISO"/>
