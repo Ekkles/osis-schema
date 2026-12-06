@@ -459,6 +459,8 @@
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
+<!-- 2.1.2: #4 l under a milestoned lg -->
+					<xs:element name="l" type="lCT"/>
 					<xs:element name="lb" type="lbCT"/>
 					<xs:element name="lg" type="lgCT"/>
 					<xs:element name="list" type="listCT"/>
@@ -557,6 +559,8 @@
 						<xs:element name="hi" type="hiCT"/>
 						<xs:element name="index" type="indexCT"/>
 						<xs:element name="inscription" type="inscriptionCT"/>
+<!-- 2.1.2: #4 l under a milestoned lg -->
+						<xs:element name="l" type="lCT"/>
 						<xs:element name="lb" type="lbCT"/>
 						<xs:element name="lg" type="lgCT"/>
 						<xs:element name="list" type="listCT"/>
@@ -1014,6 +1018,8 @@
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
+<!-- 2.1.2: #4 l under a milestoned lg -->
+					<xs:element name="l" type="lCT"/>
 					<xs:element name="lb" type="lbCT"/>
 					<xs:element name="lg" type="lgCT"/>
 					<xs:element name="list" type="listCT"/>
@@ -1057,6 +1063,8 @@
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
+<!-- 2.1.2: #4 l under a milestoned lg -->
+					<xs:element name="l" type="lCT"/>
 					<xs:element name="lb" type="lbCT"/>
 					<xs:element name="lg" type="lgCT"/>
 					<xs:element name="list" type="listCT"/>
@@ -1286,6 +1294,8 @@
 						<xs:element name="hi" type="hiCT"/>
 						<xs:element name="index" type="indexCT"/>
 						<xs:element name="inscription" type="inscriptionCT"/>
+<!-- 2.1.2: #4 l under a milestoned lg -->
+						<xs:element name="l" type="lCT"/>
 						<xs:element name="lb" type="lbCT"/>
 						<xs:element name="lg" type="lgCT"/>
 						<xs:element name="list" type="listCT"/>

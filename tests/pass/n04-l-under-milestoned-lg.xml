@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- #4: must validate -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1">
+      <lg sID="lg1"/><verse osisID="Gen.1.1"><l>The LORD is my shepherd</l></verse><l>I shall not want.</l><lg eID="lg1"/><p><l>x</l></p><q><l>y</l></q>
+    </chapter></div>
+  </osisText>
+</osis>
