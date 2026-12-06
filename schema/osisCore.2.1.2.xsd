@@ -1664,7 +1664,8 @@
 		<xs:union memberTypes="osisReferences attributeExtension"/>
 	</xs:simpleType>
 	<xs:simpleType name="rdgType">
-		<xs:union memberTypes="osisRdg attributeExtension xs:string"/>
+		<!-- 2.1.2: #7 BREAKING custom values need x- -->
+		<xs:union memberTypes="osisRdg attributeExtension"/>
 	</xs:simpleType>
 	<xs:simpleType name="segType">
 		<xs:union memberTypes="osisSegs attributeExtension"/>
