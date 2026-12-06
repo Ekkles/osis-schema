@@ -704,7 +704,7 @@
 			<xs:element name="w" type="wCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
-		<xs:attribute name="type" type="hiType" use="optional"/>
+		<xs:attribute name="type" type="hiTypes" use="optional"/>
 		<xs:attributeGroup ref="globalWithoutType"/>
 		<xs:attribute name="TEIform" fixed="hi"/>
 	</xs:complexType>
@@ -1587,6 +1587,10 @@
 	</xs:simpleType>
 	<xs:simpleType name="hiType">
 		<xs:union memberTypes="osisHi attributeExtension"/>
+	</xs:simpleType>
+<!-- 2.1.2: #32 several hi types at once, e.g. "bold italic" -->
+	<xs:simpleType name="hiTypes">
+		<xs:list itemType="hiType"/>
 	</xs:simpleType>
 	<xs:simpleType name="identifierType">
 		<xs:union memberTypes="osisIdentifier attributeExtension"/>
