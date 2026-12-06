@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- #51-52: must validate -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1">
+      <verse osisID="Gen.1.1"><reference osisRef="Gen.16.14@s[Beer–lahai–roi]">x</reference><reference osisRef="Gen.1.1@s[In]-[beginning]">x</reference><reference osisRef="Gen.1.1@s[God][2]-[earth]">x</reference><reference osisRef="Gen.1.1@s[created…]">x</reference></verse>
+    </chapter></div>
+  </osisText>
+</osis>
