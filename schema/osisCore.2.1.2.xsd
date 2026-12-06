@@ -935,6 +935,8 @@
 			<xs:element name="divineName" type="divineNameCT"/>
 			<xs:element name="foreign" type="foreignCT"/>
 			<xs:element name="index" type="indexCT"/>
+<!-- 2.1.2: #21 -->
+			<xs:element name="name" type="nameCT"/>
 			<xs:element name="note" type="noteCT"/>
 			<xs:element name="reference" type="referenceCT"/>
 			<xs:element name="seg" type="segCT"/>
