@@ -1880,6 +1880,12 @@
 			<xs:enumeration value="block"/>
 			<xs:enumeration value="citation"/>
 			<xs:enumeration value="embedded"/>
+<!-- 2.1.2: #34 -->
+<!-- 2.1.2: #34 -->
+			<xs:enumeration value="final"/>
+			<xs:enumeration value="initial"/>
+<!-- 2.1.2: #34 -->
+			<xs:enumeration value="medial"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="osisReferences">
