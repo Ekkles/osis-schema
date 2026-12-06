@@ -17,9 +17,10 @@
 	</xs:annotation>
 	<xs:element name="osis" type="osisCT"/>
 	<xs:complexType name="osisCT">
+<!-- 2.1.2: E1 BREAKING an empty <osis/> is no longer valid -->
 		<xs:choice>
-			<xs:element name="osisCorpus" type="osisCorpusCT" minOccurs="0"/>
-			<xs:element name="osisText" type="osisTextCT" minOccurs="0"/>
+			<xs:element name="osisCorpus" type="osisCorpusCT"/>
+			<xs:element name="osisText" type="osisTextCT"/>
 		</xs:choice>
 		<xs:attribute name="TEIform" fixed="TEI.2"/>
 	</xs:complexType>
