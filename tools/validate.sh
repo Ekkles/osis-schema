@@ -4,8 +4,12 @@
 set -u
 cd "$(dirname "$0")/.."
 S=${1:-schema/osisCore.2.1.2.xsd}
-L=$(mktemp --suffix=.xsd); trap 'rm -f "$L"' EXIT
-sed "s#http://www.w3.org/2001/xml.xsd#file://$PWD/schema/xml.xsd#" "$S" > "$L"   # validate offline against schema/xml.xsd
+# The 2.1.2 schema imports schema/xml.xsd by relative path, so it validates offline as is.
+# An older schema that imports xml.xsd from w3.org gets a temporary copy pointing at the local file.
+if grep -q 'http://www.w3.org/2001/xml.xsd' "$S"; then
+  L=$(mktemp --suffix=.xsd -p "$(dirname "$S")"); trap 'rm -f "$L"' EXIT
+  sed 's#http://www.w3.org/2001/xml.xsd#xml.xsd#' "$S" > "$L"
+else L=$S; fi
 bad=0
 for f in tests/pass/*.xml; do [ -e "$f" ] || continue
   xmllint --noout --schema "$L" "$f" >/dev/null 2>&1 && echo "ok   pass  $f" || { echo "FAIL pass  $f"; bad=1; }; done
