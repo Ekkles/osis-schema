@@ -839,7 +839,8 @@
 	<xs:complexType name="lbCT">
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
 		<xs:attributeGroup ref="globalWithType"/>
-		<xs:attribute name="TEIform" fixed="milestone"/>
+<!-- 2.1.2: E5 -->
+		<xs:attribute name="TEIform" fixed="lb"/>
 	</xs:complexType>
 	<xs:complexType name="lgCT" mixed="false">
 		<xs:complexContent>
@@ -1258,7 +1259,8 @@
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
 		<xs:attribute name="who" type="xs:string" use="optional"/>
 		<xs:attributeGroup ref="globalWithType"/>
-		<xs:attribute name="TEIform" fixed="sp"/>
+		<!-- 2.1.2: E5 (sp is TEI's speech element) -->
+		<xs:attribute name="TEIform" fixed="speaker"/>
 	</xs:complexType>
 	<xs:complexType name="speechCT" mixed="true">
 		<xs:complexContent mixed="true">

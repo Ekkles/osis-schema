@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- E5: must validate -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1">
+      <verse osisID="Gen.1.1">a<lb TEIform="lb"/>b</verse><lg><speaker TEIform="speaker">S</speaker><l>x</l></lg>
+    </chapter></div>
+  </osisText>
+</osis>
