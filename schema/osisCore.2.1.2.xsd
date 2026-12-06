@@ -1397,6 +1397,8 @@
 					<xs:element name="date" type="dateCT"/>
 <!-- CL: added -->
 					<xs:element name="closer" type="closerCT"/>
+<!-- 2.1.2: E10, milestone form only (rule file) -->
+					<xs:element name="div" type="divCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
 					<xs:element name="hi" type="hiCT"/>
