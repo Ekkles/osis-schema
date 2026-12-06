@@ -854,6 +854,8 @@
 					<xs:element name="milestoneEnd" type="milestoneEndCT"/>
 					<xs:element name="milestoneStart" type="milestoneStartCT"/>
 					<xs:element name="q" type="qCT"/>
+<!-- 2.1.2: #22 -->
+					<xs:element name="speaker" type="speakerCT"/>
 					<xs:element name="verse" type="verseCT"/>
 				</xs:choice>
 				<xs:attribute name="canonical"
