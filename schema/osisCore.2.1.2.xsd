@@ -1417,6 +1417,8 @@
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
 		<xs:attribute name="type" type="changeType" use="optional"/>
+<!-- 2.1.2: #40 -->
+		<xs:attribute name="osisRef" type="osisRefType" use="optional"/>
 		<xs:attributeGroup ref="globalWithoutType"/>
 	</xs:complexType>
 	<xs:complexType name="verseCT" mixed="true">
