@@ -931,6 +931,8 @@
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
 			<xs:element name="a" type="aCT"/>
 			<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: #20 -->
+			<xs:element name="divineName" type="divineNameCT"/>
 			<xs:element name="foreign" type="foreignCT"/>
 			<xs:element name="index" type="indexCT"/>
 			<xs:element name="note" type="noteCT"/>
