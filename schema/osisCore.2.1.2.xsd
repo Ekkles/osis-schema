@@ -1625,7 +1625,8 @@
 		<xs:union memberTypes="osisLine attributeExtension"/>
 	</xs:simpleType>
 		<xs:simpleType name="lineGroupType">
-		<xs:union memberTypes="osisLineGroup attributeExtension xs:string"/>
+		<!-- 2.1.2: #9 BREAKING custom values need x- -->
+		<xs:union memberTypes="osisLineGroup attributeExtension"/>
 	</xs:simpleType>
 	<xs:simpleType name="milestonePt">
 		<xs:union memberTypes="osisMilestonePt attributeExtension"/>
@@ -1865,7 +1866,8 @@
 	</xs:simpleType>
 		<xs:simpleType name="osisLineGroup">
 		<xs:restriction base="xs:string">
-	<!--		<xs:enumeration value="doxology"/> -->
+<!-- 2.1.2: #9 an empty restriction accepted any string; restore the one value it had -->
+			<xs:enumeration value="doxology"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="osisMilestonePt">
