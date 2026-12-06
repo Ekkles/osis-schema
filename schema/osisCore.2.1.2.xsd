@@ -287,27 +287,28 @@
 		</xs:simpleContent>
 	</xs:complexType>
 	<xs:complexType name="workCT">
-		<xs:sequence>
-			<xs:element name="title" type="titleCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="contributor" type="contributorCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="creator" type="creatorCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="subject" type="subjectCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="date" type="dateCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="description" type="descriptionCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="publisher" type="publisherCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="type" type="typeCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="format" type="formatCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="identifier" type="identifierCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="source" type="sourceCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="language" type="languageCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="relation" type="relationCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="coverage" type="coverageCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="rights" type="rightsCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="scope" type="scopeCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="castList" type="castListCT" minOccurs="0" maxOccurs="unbounded"/>
-			<xs:element name="teiHeader" type="teiHeaderCT" minOccurs="0"/>
-			<xs:element name="refSystem" type="refSystemCT" minOccurs="0" maxOccurs="unbounded"/>
-		</xs:sequence>
+		<!-- 2.1.2: #6 children in any order -->
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="title" type="titleCT"/>
+			<xs:element name="contributor" type="contributorCT"/>
+			<xs:element name="creator" type="creatorCT"/>
+			<xs:element name="subject" type="subjectCT"/>
+			<xs:element name="date" type="dateCT"/>
+			<xs:element name="description" type="descriptionCT"/>
+			<xs:element name="publisher" type="publisherCT"/>
+			<xs:element name="type" type="typeCT"/>
+			<xs:element name="format" type="formatCT"/>
+			<xs:element name="identifier" type="identifierCT"/>
+			<xs:element name="source" type="sourceCT"/>
+			<xs:element name="language" type="languageCT"/>
+			<xs:element name="relation" type="relationCT"/>
+			<xs:element name="coverage" type="coverageCT"/>
+			<xs:element name="rights" type="rightsCT"/>
+			<xs:element name="scope" type="scopeCT"/>
+			<xs:element name="castList" type="castListCT"/>
+			<xs:element name="teiHeader" type="teiHeaderCT"/>
+			<xs:element name="refSystem" type="refSystemCT"/>
+		</xs:choice>
 		<xs:attribute name="osisWork" type="osisWorkType" use="required"/>
 		<xs:attributeGroup ref="globalWithType"/>
 	</xs:complexType>
