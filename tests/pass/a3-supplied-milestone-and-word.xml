@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A3: a reconstruction across two verses (milestone form), and supplied letters inside a word -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="hbo">
+    <header><work osisWork="Test"><witness ID="MT">Masoretic Text (Leningrad Codex)</witness><witness ID="Q1QIsaa">1QIsa<hi type="super">a</hi></witness><witness ID="Q4QIsab">4QIsa<hi type="super">b</hi></witness></work></header>
+    <div type="book" osisID="Isa"><chapter osisID="Isa.40">
+      <verse osisID="Isa.40.4"><supplied sID="s1" reason="lost" source="MT"/>Every valley</verse><verse osisID="Isa.40.5">shall be <w lemma="strong:H5375">ex<supplied reason="lost">alted</supplied></w><supplied eID="s1"/>.</verse>
+    </chapter></div>
+  </osisText>
+</osis>

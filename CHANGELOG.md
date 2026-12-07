@@ -46,6 +46,26 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - Checked against the compiled SWORD library by `tools/sword/verify-registry.py`: the books, the verse counts and the KJVA mapping of all 612,000 verses match. GitHub Actions repeats the check on every push.
 - `versification/README.md` explains how the mapping rules are read, and lists the open questions (namespace, the GPL terms of SWORD's headers, the 2006 names SWORD lacks, Paratext `.vrs` conversion).
 
+### Textual-criticism elements (A3)
+Optional elements with TEI's names and meanings. No document valid before is affected.
+
+| Element | Marks | Main attributes |
+| --- | --- | --- |
+| `gap` (empty) | text that is lost, illegible or left out, with nothing supplied | `reason` (lost, illegible, omitted, damage, or `x-`), `extent`, `unit` (characters, words, lines, columns, verses, or `x-`), `cert` |
+| `supplied` | text the editor has reconstructed or restored; milestoneable, so a reconstruction can cross verses | `reason`, `source` (declared witnesses), `cert` |
+| `unclear` | text that is legible but uncertain | `reason`, `cert` |
+| `damage` | physical damage to the surviving text | `agent` (hole, tear, fading, rubbing, water, fire, or `x-`), `degree`, `extent`, `unit` |
+| `app` | a variation unit, usable inline: an optional `lem`, then one or more `rdg` or `rdgGrp` | — |
+| `lem` | the reading the edition prints | `wit`, `cert`, `type` |
+| `witness` (in `work`) | declares a witness; its content is the siglum as printed (e.g. `1QIsa<hi type="super">a</hi>`) | `ID` (required), `osisRef` |
+
+- `gap`, `supplied`, `unclear`, `damage` and `app` may appear in `verse`, `p`, `l`, `q`, `note`, `seg`, `inscription` and `rdg`; all but `app` also inside `w`, for part of a word.
+- `rdg` gains `wit` (declared witnesses) and `cert`. Its old `witness` attribute stays but is deprecated: it takes a reference, so a siglum such as 4QIsa^b cannot be written in it. `rdgGrp` inside `note` stays valid.
+- `rdg type` gains `ketiv` and `qere` (#43); more than two variants are simply more `rdg` elements in one `app` (#44).
+- `cert` is high, medium, low or unknown.
+- Rule R11: `wit` and `source` must name declared witnesses (error; libxml2 does not check ID references itself); a reading in a variation unit should say whose it is (warning). R7 now also covers empty `supplied`, `unclear`, `damage` and `lem`.
+- Display guidance for the manual (stage 4): show supplied text in square brackets and a gap as an ellipsis, so software that ignores the new elements still shows what is reconstructed.
+
 ### Reserved versification names
 - NA27 (`versification/osis/NA27.xml`): Nestle-Aland 27 numbering from STEPBible TAGNT (CC BY 4.0) references, with whole-verse mappings to KJVA.
 - SamPent (`versification/osis/SamPent.xml`): the DT-UCPH Samaritan Pentateuch's numbering, which is MT's.
@@ -83,8 +103,9 @@ ISO Schematron, XSLT 1.0 query binding. Run after XSD validation; `tools/check-r
 | R8 | at most one `divineName` in a `w` (#12) | error |
 | R9 | `chapter` inside `l`, `lg` or `list` only in milestone form (E4) | error |
 | R10 | a `refSystem` of the form `Bible.NAME` names a registered versification system, a name the 2006 manual reserved, or a contributed `x-` system | warning |
+| R11 | `wit` and `source` name declared witnesses (error); a reading in a variation unit says whose it is (warning) (A3) | error / warning |
 | R12 | `div` inside `verse` only in milestone form (E10) | error |
 
-Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition; R11 waits for the textual-criticism elements (A3).
+Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition.
 
 Known limits: R3 compares whole `osisID` values, so a duplicate inside a multi-value `osisID` is not caught. R4 skips space-separated lists of references.

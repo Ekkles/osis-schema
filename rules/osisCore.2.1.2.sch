@@ -11,7 +11,6 @@
 
   Not yet implemented:
     R2  milestone pairs crossing containers needlessly (needs a precise definition)
-    R11 textual-criticism consistency (waits for the new elements, A3)
 
   Licence: the same terms as OSIS 2.1.1.
 -->
@@ -20,6 +19,7 @@
             queryBinding="xslt" xml:lang="en">
   <sch:title>OSIS 2.1.2 rules</sch:title>
   <sch:ns prefix="o" uri="http://www.bibletechnologies.net/2003/OSIS/namespace"/>
+  <sch:ns prefix="str" uri="http://exslt.org/strings"/>
 
   <!-- Milestones by element name and id. -->
   <xsl:key name="sid" match="*[@sID]" use="concat(local-name(), '|', @sID)"/>
@@ -36,6 +36,8 @@
   <sch:let name="books" value="' PssSol 1En Odes EsthGr AddPs EpLao Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Bar AddDan PrAzar Bel SgThree Sus 1Esd 2Esd AddEsth EpJer Jdt 1Macc 2Macc 3Macc 4Macc PrMan Sir Tob Wis '"/>
   <!-- Versification names: the systems in versification/index.xml, then Loeb, which the 2006 manual reserved but the registry does not encode. -->
   <sch:let name="v11n" value="' KJV Leningrad MT KJVA NRSV NRSVA Synodal SynodalProt Vulg German Luther Catholic Catholic2 LXX Orthodox Calvin DarbyFr Segond NA27 SamPent Loeb '"/>
+  <!-- Declared witnesses (A3). -->
+  <sch:let name="witIDs" value="//o:work/o:witness/@ID"/>
   <!-- Does the document contain verses? R4 only applies to Bibles. -->
   <sch:let name="isBible" value="boolean(//o:verse)"/>
 
@@ -115,6 +117,25 @@
     </sch:rule>
   </sch:pattern>
 
+  <sch:pattern id="witnesses">
+    <!-- R11 (A3): wit and source name declared witnesses; readings in a variation unit say whose they are. -->
+    <sch:rule context="o:rdg[@wit] | o:lem[@wit]">
+      <sch:assert id="R11-1" role="error" test="not(str:tokenize(normalize-space(@wit), ' ')[not(. = $witIDs)])">
+        R11: wit="<sch:value-of select="@wit"/>" names a witness that is not declared in the header.
+      </sch:assert>
+    </sch:rule>
+    <sch:rule context="o:supplied[@source]">
+      <sch:assert id="R11-2" role="error" test="not(str:tokenize(normalize-space(@source), ' ')[not(. = $witIDs)])">
+        R11: source="<sch:value-of select="@source"/>" names a witness that is not declared in the header.
+      </sch:assert>
+    </sch:rule>
+    <sch:rule context="o:app/o:rdg | o:app/o:rdgGrp/o:rdg">
+      <sch:assert id="R11-3" role="warning" test="@wit or @witness">
+        R11: a reading in a variation unit does not say which witness has it (wit).
+      </sch:assert>
+    </sch:rule>
+  </sch:pattern>
+
   <sch:pattern id="verses">
     <!-- R6: a verse's osisID agrees with its enclosing chapter (container or milestoned). -->
     <sch:rule context="o:verse[@osisID][not(@eID)][ancestor::o:chapter[@osisID][not(@sID)][not(@eID)]]">
@@ -140,8 +161,8 @@
   </sch:pattern>
 
   <sch:pattern id="content">
-    <!-- R7 (#10, #11): these elements must not be empty unless milestoned. A w carrying lemma or morph may be empty (the KJV marks untranslated words this way). -->
-    <sch:rule context="o:note | o:abbr | o:q | o:seg | o:title | o:w | o:hi | o:name | o:divineName | o:foreign | o:transChange | o:catchWord | o:rdg | o:reference | o:l | o:p | o:item | o:speaker | o:inscription | o:mentioned">
+    <!-- R7 (#10, #11; A3): these elements must not be empty unless milestoned. A w carrying lemma or morph may be empty (the KJV marks untranslated words this way). -->
+    <sch:rule context="o:note | o:abbr | o:q | o:seg | o:title | o:w | o:hi | o:name | o:divineName | o:foreign | o:transChange | o:catchWord | o:rdg | o:reference | o:l | o:p | o:item | o:speaker | o:inscription | o:mentioned | o:supplied | o:unclear | o:damage | o:lem">
       <sch:assert id="R7-1" role="error"
                   test="* or normalize-space() or @sID or @eID or (self::o:w and (@lemma or @morph))">
         R7: &lt;<sch:value-of select="local-name()"/>&gt; is empty.

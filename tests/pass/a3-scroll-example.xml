@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A3: a scroll edition: witnesses, a variation unit, a reconstruction, a lacuna, an uncertain letter and damage -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="hbo">
+    <header><work osisWork="Test"><witness ID="MT">Masoretic Text (Leningrad Codex)</witness><witness ID="Q1QIsaa">1QIsa<hi type="super">a</hi></witness><witness ID="Q4QIsab">4QIsa<hi type="super">b</hi></witness></work></header>
+    <div type="book" osisID="Isa"><chapter osisID="Isa.40">
+      <verse osisID="Isa.40.3">A voice cries: <app><lem wit="MT">in the wilderness</lem><rdg wit="Q1QIsaa" cert="high">in the wilderness of</rdg></app> prepare <supplied reason="lost" source="MT" cert="medium">the way of the LORD</supplied><gap reason="lost" extent="3" unit="words"/> make <unclear reason="damage" cert="low">s</unclear>traight <damage agent="hole" degree="partial">in the desert</damage>.</verse>
+    </chapter></div>
+  </osisText>
+</osis>

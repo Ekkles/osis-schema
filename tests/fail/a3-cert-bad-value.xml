@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A3: cert is high, medium, low or unknown -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="hbo">
+    <header><work osisWork="Test"><witness ID="MT">Masoretic Text (Leningrad Codex)</witness><witness ID="Q1QIsaa">1QIsa<hi type="super">a</hi></witness><witness ID="Q4QIsab">4QIsa<hi type="super">b</hi></witness></work></header>
+    <div type="book" osisID="Isa"><chapter osisID="Isa.40">
+      <verse osisID="Isa.40.3"><unclear cert="probable">x</unclear></verse>
+    </chapter></div>
+  </osisText>
+</osis>

@@ -308,6 +308,8 @@
 			<xs:element name="castList" type="castListCT"/>
 			<xs:element name="teiHeader" type="teiHeaderCT"/>
 			<xs:element name="refSystem" type="refSystemCT"/>
+<!-- 2.1.2: A3 witnesses -->
+			<xs:element name="witness" type="witnessCT"/>
 		</xs:choice>
 		<xs:attribute name="osisWork" type="osisWorkType" use="required"/>
 		<xs:attributeGroup ref="globalWithType"/>
@@ -728,9 +730,15 @@
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
 			<xs:element name="a" type="aCT"/>
 			<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="app" type="appCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="damage" type="damageCT"/>
 			<xs:element name="date" type="dateCT"/>
 			<xs:element name="divineName" type="divineNameCT"/>
 			<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="gap" type="gapCT"/>
 			<xs:element name="hi" type="hiCT"/>
 			<xs:element name="index" type="indexCT"/>
 			<xs:element name="lb" type="lbCT"/>
@@ -744,9 +752,13 @@
 			<xs:element name="seg" type="segCT"/>
 			<xs:element name="speaker" type="speakerCT"/>
 			<xs:element name="speech" type="speechCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="supplied" type="suppliedCT"/>
 			<xs:element name="title" type="titleCT"/>
 <!-- 2.1.2: #19 -->
 			<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="unclear" type="unclearCT"/>
 			<xs:element name="w" type="wCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
@@ -818,10 +830,16 @@
 				<xs:choice minOccurs="0" maxOccurs="unbounded">
 					<xs:element name="a" type="aCT"/>
 					<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="app" type="appCT"/>
 					<xs:element name="chapter" type="chapterCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="damage" type="damageCT"/>
 					<xs:element name="date" type="dateCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="gap" type="gapCT"/>
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="lb" type="lbCT"/>
@@ -835,7 +853,11 @@
 					<xs:element name="reference" type="referenceCT"/>
 					<xs:element name="seg" type="segCT"/>
 					<xs:element name="speaker" type="speakerCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="supplied" type="suppliedCT"/>
 					<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="unclear" type="unclearCT"/>
 					<xs:element name="verse" type="verseCT"/>
 					<xs:element name="w" type="wCT"/>
 				</xs:choice>
@@ -968,11 +990,17 @@
 			<xs:choice minOccurs="0" maxOccurs="unbounded">
 				<xs:element name="a" type="aCT"/>
 				<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+				<xs:element name="app" type="appCT"/>
 				<xs:element name="catchWord" type="catchWordCT"/>
+<!-- 2.1.2: A3 -->
+				<xs:element name="damage" type="damageCT"/>
 				<xs:element name="date" type="dateCT"/>
 				<xs:element name="divineName" type="divineNameCT"/>
 				<xs:element name="figure" type="figureCT"/>
 				<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+				<xs:element name="gap" type="gapCT"/>
 				<xs:element name="hi" type="hiCT"/>
 				<xs:element name="index" type="indexCT"/>
 				<xs:element name="inscription" type="inscriptionCT"/>
@@ -992,10 +1020,14 @@
 				<xs:element name="rdgGrp" type="rdgGrpCT"/>
 				<xs:element name="reference" type="referenceCT"/>
 				<xs:element name="seg" type="segCT"/>
+<!-- 2.1.2: A3 -->
+				<xs:element name="supplied" type="suppliedCT"/>
 				<xs:element name="table" type="tableCT"/>
 				<xs:element name="title" type="titleCT"/>
 <!-- DMS: added -->
 				<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+				<xs:element name="unclear" type="unclearCT"/>
 				<xs:element name="verse" type="verseCT"/>
 				<xs:element name="w" type="wCT"/>
 			</xs:choice>
@@ -1014,13 +1046,19 @@
 				<xs:choice minOccurs="0" maxOccurs="unbounded">
 					<xs:element name="a" type="aCT"/>
 					<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="app" type="appCT"/>
 					<xs:element name="catchWord" type="catchWordCT"/>
 					<xs:element name="chapter" type="chapterCT"/>
 					<xs:element name="closer" type="closerCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="damage" type="damageCT"/>
 					<xs:element name="date" type="dateCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="figure" type="figureCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="gap" type="gapCT"/>
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
@@ -1044,9 +1082,13 @@
 					<xs:element name="signed" type="signedCT"/>
 					<xs:element name="speaker" type="speakerCT"/>
 					<xs:element name="speech" type="speechCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="supplied" type="suppliedCT"/>
 					<xs:element name="table" type="tableCT"/>
 					<xs:element name="title" type="titleCT"/>
 					<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="unclear" type="unclearCT"/>
 					<xs:element name="verse" type="verseCT"/>
 					<xs:element name="w" type="wCT"/>
 				</xs:choice>
@@ -1062,10 +1104,16 @@
 				<xs:choice minOccurs="0" maxOccurs="unbounded">
 					<xs:element name="a" type="aCT"/>
 					<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="app" type="appCT"/>
 					<xs:element name="closer" type="closerCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="damage" type="damageCT"/>
 					<xs:element name="date" type="dateCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="gap" type="gapCT"/>
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
@@ -1087,7 +1135,11 @@
 					<xs:element name="seg" type="segCT"/>
 					<xs:element name="signed" type="signedCT"/>
 					<xs:element name="speaker" type="speakerCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="supplied" type="suppliedCT"/>
 					<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="unclear" type="unclearCT"/>
 					<xs:element name="verse" type="verseCT"/>
 					<xs:element name="w" type="wCT"/>
 				</xs:choice>
@@ -1106,9 +1158,15 @@
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
 			<xs:element name="a" type="aCT"/>
 			<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="app" type="appCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="damage" type="damageCT"/>
 			<xs:element name="date" type="dateCT"/>
 			<xs:element name="divineName" type="divineNameCT"/>
 			<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="gap" type="gapCT"/>
 			<xs:element name="hi" type="hiCT"/>
 			<xs:element name="index" type="indexCT"/>
 			<xs:element name="lb" type="lbCT"/>
@@ -1123,12 +1181,19 @@
 			<xs:element name="q" type="qCT"/>
 			<xs:element name="reference" type="referenceCT"/>
 			<xs:element name="seg" type="segCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="supplied" type="suppliedCT"/>
 			<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+			<xs:element name="unclear" type="unclearCT"/>
 			<xs:element name="w" type="wCT"/>
 <!-- DMS: added -->
 			<xs:element name="rdg" type="rdgCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
+<!-- 2.1.2: A3 wit refers to declared witnesses; witness is deprecated (it takes a reference, so sigla such as 4QIsa^a cannot be written) -->
+		<xs:attribute name="wit" type="xs:IDREFS" use="optional"/>
+		<xs:attribute name="cert" type="certType" use="optional"/>
 		<xs:attribute name="witness" type="osisRefType" use="optional"/>
 		<xs:attribute name="type" type="rdgType" use="optional"/>
 		<xs:attributeGroup ref="globalWithoutType"/>
@@ -1216,9 +1281,15 @@
 				<xs:choice minOccurs="0" maxOccurs="unbounded">
 					<xs:element name="a" type="aCT"/>
 					<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="app" type="appCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="damage" type="damageCT"/>
 					<xs:element name="date" type="dateCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="gap" type="gapCT"/>
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="lb" type="lbCT"/>
@@ -1230,7 +1301,11 @@
 					<xs:element name="q" type="qCT"/>
 					<xs:element name="reference" type="referenceCT"/>
 					<xs:element name="seg" type="segCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="supplied" type="suppliedCT"/>
 					<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="unclear" type="unclearCT"/>
 					<xs:element name="w" type="wCT"/>
 				</xs:choice>
 				<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
@@ -1430,6 +1505,10 @@
 				<xs:choice minOccurs="0" maxOccurs="unbounded">
 					<xs:element name="a" type="aCT"/>
 					<xs:element name="abbr" type="abbrCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="app" type="appCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="damage" type="damageCT"/>
 					<xs:element name="date" type="dateCT"/>
 <!-- CL: added -->
 					<xs:element name="closer" type="closerCT"/>
@@ -1437,6 +1516,8 @@
 					<xs:element name="div" type="divCT"/>
 					<xs:element name="divineName" type="divineNameCT"/>
 					<xs:element name="foreign" type="foreignCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="gap" type="gapCT"/>
 					<xs:element name="hi" type="hiCT"/>
 					<xs:element name="index" type="indexCT"/>
 					<xs:element name="inscription" type="inscriptionCT"/>
@@ -1456,8 +1537,12 @@
 					<xs:element name="reference" type="referenceCT"/>
 					<xs:element name="seg" type="segCT"/>
 					<xs:element name="speaker" type="speakerCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="supplied" type="suppliedCT"/>
 					<xs:element name="title" type="titleCT"/>
 					<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 -->
+					<xs:element name="unclear" type="unclearCT"/>
 					<xs:element name="w" type="wCT"/>
 				</xs:choice>
 				<xs:attribute name="canonical" type="xs:boolean" use="optional" default="true"/>
@@ -1469,12 +1554,20 @@
 		<xs:choice minOccurs="0" maxOccurs="unbounded">
 			<xs:element name="a" type="aCT"/>
 <!-- DMS: added -->
+<!-- 2.1.2: A3 (part of a word) -->
+			<xs:element name="damage" type="damageCT"/>
 			<xs:element name="divineName" type="divineNameCT"/>
+<!-- 2.1.2: A3 (part of a word) -->
+			<xs:element name="gap" type="gapCT"/>
 			<xs:element name="index" type="indexCT"/>
 			<xs:element name="note" type="noteCT"/>
 			<xs:element name="seg" type="segCT"/>
 <!-- DMS: added -->
+<!-- 2.1.2: A3 (part of a word) -->
+			<xs:element name="supplied" type="suppliedCT"/>
 			<xs:element name="transChange" type="transChangeCT"/>
+<!-- 2.1.2: A3 (part of a word) -->
+			<xs:element name="unclear" type="unclearCT"/>
 		</xs:choice>
 		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
 		<xs:attribute name="gloss" type="xs:string" use="optional"/>
@@ -1519,6 +1612,217 @@
 		<xs:attribute name="script" type="osisScripts" use="optional"/>
 	</xs:attributeGroup>
 	<!-- complex types -->
+<!-- 2.1.2: A3 textual-criticism elements. TEI names and meanings (gap, supplied, unclear, damage, app, lem, witness).
+     All optional: no document valid before is affected. Supplied and reconstructed text is always marked, never
+     merged into the base text; the manual gives display guidance (supplied text in square brackets, a gap as an ellipsis). -->
+	<xs:complexType name="gapCT">
+		<!-- Text that is lost, illegible or left out, with nothing supplied. -->
+		<xs:attribute name="reason" type="gapReasonType" use="optional"/>
+		<xs:attribute name="extent" type="xs:string" use="optional"/>
+		<xs:attribute name="unit" type="tcUnitType" use="optional"/>
+		<xs:attribute name="cert" type="certType" use="optional"/>
+		<xs:attributeGroup ref="globalWithType"/>
+		<xs:attribute name="TEIform" fixed="gap"/>
+	</xs:complexType>
+	<xs:complexType name="suppliedCT" mixed="true">
+		<!-- Text the editor has reconstructed or restored. Milestoneable: a reconstruction can cross verses. -->
+		<xs:complexContent mixed="true">
+			<xs:extension base="milestoneable">
+				<xs:choice minOccurs="0" maxOccurs="unbounded">
+					<xs:element name="a" type="aCT"/>
+					<xs:element name="abbr" type="abbrCT"/>
+					<xs:element name="app" type="appCT"/>
+					<xs:element name="damage" type="damageCT"/>
+					<xs:element name="divineName" type="divineNameCT"/>
+					<xs:element name="foreign" type="foreignCT"/>
+					<xs:element name="gap" type="gapCT"/>
+					<xs:element name="hi" type="hiCT"/>
+					<xs:element name="index" type="indexCT"/>
+					<xs:element name="lb" type="lbCT"/>
+					<xs:element name="milestone" type="milestoneCT"/>
+					<xs:element name="name" type="nameCT"/>
+					<xs:element name="note" type="noteCT"/>
+					<xs:element name="reference" type="referenceCT"/>
+					<xs:element name="seg" type="segCT"/>
+					<xs:element name="supplied" type="suppliedCT"/>
+					<xs:element name="transChange" type="transChangeCT"/>
+					<xs:element name="unclear" type="unclearCT"/>
+					<xs:element name="w" type="wCT"/>
+				</xs:choice>
+				<xs:attribute name="reason" type="gapReasonType" use="optional"/>
+				<xs:attribute name="source" type="xs:IDREFS" use="optional"/>
+				<xs:attribute name="cert" type="certType" use="optional"/>
+				<xs:attributeGroup ref="globalWithType"/>
+				<xs:attribute name="TEIform" fixed="supplied"/>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="unclearCT" mixed="true">
+		<!-- Text that is legible but uncertain. -->
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="a" type="aCT"/>
+			<xs:element name="abbr" type="abbrCT"/>
+			<xs:element name="app" type="appCT"/>
+			<xs:element name="damage" type="damageCT"/>
+			<xs:element name="divineName" type="divineNameCT"/>
+			<xs:element name="foreign" type="foreignCT"/>
+			<xs:element name="gap" type="gapCT"/>
+			<xs:element name="hi" type="hiCT"/>
+			<xs:element name="index" type="indexCT"/>
+			<xs:element name="lb" type="lbCT"/>
+			<xs:element name="milestone" type="milestoneCT"/>
+			<xs:element name="name" type="nameCT"/>
+			<xs:element name="note" type="noteCT"/>
+			<xs:element name="reference" type="referenceCT"/>
+			<xs:element name="seg" type="segCT"/>
+			<xs:element name="supplied" type="suppliedCT"/>
+			<xs:element name="transChange" type="transChangeCT"/>
+			<xs:element name="unclear" type="unclearCT"/>
+			<xs:element name="w" type="wCT"/>
+		</xs:choice>
+		<xs:attribute name="reason" type="gapReasonType" use="optional"/>
+		<xs:attribute name="cert" type="certType" use="optional"/>
+		<xs:attributeGroup ref="globalWithType"/>
+		<xs:attribute name="TEIform" fixed="unclear"/>
+	</xs:complexType>
+	<xs:complexType name="damageCT" mixed="true">
+		<!-- Physical damage to the surviving text. -->
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="a" type="aCT"/>
+			<xs:element name="abbr" type="abbrCT"/>
+			<xs:element name="app" type="appCT"/>
+			<xs:element name="damage" type="damageCT"/>
+			<xs:element name="divineName" type="divineNameCT"/>
+			<xs:element name="foreign" type="foreignCT"/>
+			<xs:element name="gap" type="gapCT"/>
+			<xs:element name="hi" type="hiCT"/>
+			<xs:element name="index" type="indexCT"/>
+			<xs:element name="lb" type="lbCT"/>
+			<xs:element name="milestone" type="milestoneCT"/>
+			<xs:element name="name" type="nameCT"/>
+			<xs:element name="note" type="noteCT"/>
+			<xs:element name="reference" type="referenceCT"/>
+			<xs:element name="seg" type="segCT"/>
+			<xs:element name="supplied" type="suppliedCT"/>
+			<xs:element name="transChange" type="transChangeCT"/>
+			<xs:element name="unclear" type="unclearCT"/>
+			<xs:element name="w" type="wCT"/>
+		</xs:choice>
+		<xs:attribute name="agent" type="damageAgentType" use="optional"/>
+		<xs:attribute name="degree" type="xs:string" use="optional"/>
+		<xs:attribute name="extent" type="xs:string" use="optional"/>
+		<xs:attribute name="unit" type="tcUnitType" use="optional"/>
+		<xs:attributeGroup ref="globalWithType"/>
+		<xs:attribute name="TEIform" fixed="damage"/>
+	</xs:complexType>
+	<xs:complexType name="appCT" mixed="false">
+		<!-- A variation unit: an optional lemma (the reading the edition prints), then the readings. Usable inline. -->
+		<xs:sequence>
+			<xs:element name="lem" type="lemCT" minOccurs="0"/>
+			<xs:choice minOccurs="1" maxOccurs="unbounded">
+				<xs:element name="rdg" type="rdgCT"/>
+				<xs:element name="rdgGrp" type="rdgGrpCT"/>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="canonical" type="xs:boolean" use="optional"/>
+		<xs:attributeGroup ref="globalWithType"/>
+		<xs:attribute name="TEIform" fixed="app"/>
+	</xs:complexType>
+	<xs:complexType name="lemCT" mixed="true">
+		<!-- The reading the edition prints, inside app. -->
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="a" type="aCT"/>
+			<xs:element name="abbr" type="abbrCT"/>
+			<xs:element name="app" type="appCT"/>
+			<xs:element name="damage" type="damageCT"/>
+			<xs:element name="divineName" type="divineNameCT"/>
+			<xs:element name="foreign" type="foreignCT"/>
+			<xs:element name="gap" type="gapCT"/>
+			<xs:element name="hi" type="hiCT"/>
+			<xs:element name="index" type="indexCT"/>
+			<xs:element name="lb" type="lbCT"/>
+			<xs:element name="milestone" type="milestoneCT"/>
+			<xs:element name="name" type="nameCT"/>
+			<xs:element name="note" type="noteCT"/>
+			<xs:element name="reference" type="referenceCT"/>
+			<xs:element name="seg" type="segCT"/>
+			<xs:element name="supplied" type="suppliedCT"/>
+			<xs:element name="transChange" type="transChangeCT"/>
+			<xs:element name="unclear" type="unclearCT"/>
+			<xs:element name="w" type="wCT"/>
+			<xs:element name="l" type="lCT"/>
+			<xs:element name="lg" type="lgCT"/>
+			<xs:element name="p" type="pCT"/>
+			<xs:element name="q" type="qCT"/>
+		</xs:choice>
+		<xs:attribute name="wit" type="xs:IDREFS" use="optional"/>
+		<xs:attribute name="cert" type="certType" use="optional"/>
+		<xs:attribute name="type" type="rdgType" use="optional"/>
+		<xs:attributeGroup ref="globalWithoutType"/>
+		<xs:attribute name="TEIform" fixed="lem"/>
+	</xs:complexType>
+	<xs:complexType name="witnessCT" mixed="true">
+		<!-- In work: declares a witness. Its ID is what rdg@wit, lem@wit and supplied@source refer to;
+		     the content is the siglum and description as the edition prints them (e.g. 1QIsa<hi type="super">a</hi>). -->
+		<xs:choice minOccurs="0" maxOccurs="unbounded">
+			<xs:element name="abbr" type="abbrCT"/>
+			<xs:element name="date" type="dateCT"/>
+			<xs:element name="foreign" type="foreignCT"/>
+			<xs:element name="hi" type="hiCT"/>
+			<xs:element name="name" type="nameCT"/>
+			<xs:element name="reference" type="referenceCT"/>
+		</xs:choice>
+		<xs:attribute name="ID" type="xs:ID" use="required"/>
+		<xs:attribute name="osisRef" type="osisRefType" use="optional"/>
+		<xs:attribute name="type" type="attributeExtension" use="optional"/>
+		<xs:attribute name="n" type="xs:string" use="optional"/>
+		<xs:attribute ref="xml:lang" use="optional"/>
+		<xs:attribute name="TEIform" fixed="witness"/>
+	</xs:complexType>
+	<xs:simpleType name="certType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="high"/>
+			<xs:enumeration value="medium"/>
+			<xs:enumeration value="low"/>
+			<xs:enumeration value="unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="gapReasonType">
+		<xs:union memberTypes="osisGapReasons attributeExtension"/>
+	</xs:simpleType>
+	<xs:simpleType name="osisGapReasons">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="damage"/>
+			<xs:enumeration value="illegible"/>
+			<xs:enumeration value="lost"/>
+			<xs:enumeration value="omitted"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="tcUnitType">
+		<xs:union memberTypes="osisTcUnits attributeExtension"/>
+	</xs:simpleType>
+	<xs:simpleType name="osisTcUnits">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="characters"/>
+			<xs:enumeration value="columns"/>
+			<xs:enumeration value="lines"/>
+			<xs:enumeration value="verses"/>
+			<xs:enumeration value="words"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="damageAgentType">
+		<xs:union memberTypes="osisDamageAgents attributeExtension"/>
+	</xs:simpleType>
+	<xs:simpleType name="osisDamageAgents">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="fading"/>
+			<xs:enumeration value="fire"/>
+			<xs:enumeration value="hole"/>
+			<xs:enumeration value="rubbing"/>
+			<xs:enumeration value="tear"/>
+			<xs:enumeration value="water"/>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:complexType name="milestoneable">
 		<xs:attribute name="sID" type="xs:string" use="optional"/>
 		<xs:attribute name="eID" type="xs:string" use="optional"/>
@@ -1645,6 +1949,8 @@
 			<xs:enumeration value="seg"/>
 			<xs:enumeration value="signed"/>
 			<xs:enumeration value="speech"/>
+<!-- 2.1.2: A3 -->
+			<xs:enumeration value="supplied"/>
 			<xs:enumeration value="verse"/>
 		</xs:restriction>
 	</xs:simpleType>
@@ -1959,6 +2265,10 @@
 	<xs:simpleType name="osisRdg">
 		<xs:restriction base="xs:string">
 			<xs:enumeration value="alternate"/>
+<!-- 2.1.2: A3 (#43) -->
+			<xs:enumeration value="ketiv"/>
+<!-- 2.1.2: A3 (#43) -->
+			<xs:enumeration value="qere"/>
 			<xs:enumeration value="variant"/>
 		</xs:restriction>
 	</xs:simpleType>

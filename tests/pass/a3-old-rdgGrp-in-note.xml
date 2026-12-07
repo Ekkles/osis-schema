@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A3: the 2.1.1 way (rdgGrp in a note, rdg@witness) is still valid -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="hbo">
+    <header><work osisWork="Test"></work></header>
+    <div type="book" osisID="Isa"><chapter osisID="Isa.40">
+      <verse osisID="Isa.40.7">The grass withers<note type="variant"><rdgGrp><rdg witness="Isa.40.7">x</rdg></rdgGrp></note></verse>
+    </chapter></div>
+  </osisText>
+</osis>
