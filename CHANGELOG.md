@@ -49,7 +49,7 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 ### Reserved versification names
 - NA27 (`versification/osis/NA27.xml`): Nestle-Aland 27 numbering from STEPBible TAGNT (CC BY 4.0) references, with whole-verse mappings to KJVA.
 - SamPent (`versification/osis/SamPent.xml`): the DT-UCPH Samaritan Pentateuch's numbering, which is MT's.
-- Vulgate: an alias of SWORD's Vulg in `versification/index.xml`.
+- Vulgate: SWORD's `Vulg` (the manual's "Vugl" is a misspelling of it).
 - Loeb: not encoded; it names classical-literature citation, not a Bible versification.
 - All built with `tools/v11n.py` and checked in SWORD by `tools/sword/test-headers.py`.
 

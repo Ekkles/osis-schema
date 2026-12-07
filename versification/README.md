@@ -24,7 +24,7 @@ contains all 18 systems. The registry is built from the full source.
 | Name | In the registry |
 | --- | --- |
 | NRSVA, KJV, LXX, MT, Synodal | SWORD systems of the same name |
-| Vulgate | an alias of SWORD's `Vulg` (`<alias>` in `index.xml`) |
+| Vugl (Vulgate) | SWORD's `Vulg`. The manual's "Vugl" is a misspelling; the name to use is `Vulg` |
 | NA27 | `osis/NA27.xml`. Verse counts from STEPBible's TAGNT (CC BY 4.0), whose references follow NRSV numbering and mark where Nestle-Aland differs; the only difference that changes a count is Acts 19 (40 verses). Mapped to KJVA at whole verses: Acts 19:40, 2 Cor 13:12–13, Phil 1:16–17 (the two verses are numbered the other way round), 3 John 1:15, Rev 12:18. Part-verse boundary differences are not mapped. To be checked against a printed NA27. |
 | SamPent | `osis/SamPent.xml`. Verse counts from the DT-UCPH Samaritan Pentateuch (CC BY-NC 4.0), which numbers the text in the MT system: every chapter has MT's verse count. It assigns no verse numbers to Exod 30:1–10 (a passage Samaritan manuscripts place after Exod 26:35) or Deut 34:2–3. No mapping rules, like SWORD's MT. |
 | Loeb | not encoded. The manual describes it as the system "used for most classical literature"; classical works are cited by section schemes of their own, not by book, chapter and verse. |

@@ -20,5 +20,4 @@
   <system name="Segond" file="Segond.xml" books="66" mappingRules="108"/>
   <system name="NA27" file="osis/NA27.xml" books="27" mappingRules="8"/>
   <system name="SamPent" file="osis/SamPent.xml" books="5" mappingRules="0"/>
-  <alias name="Vulgate" system="Vulg"/>
 </registry>

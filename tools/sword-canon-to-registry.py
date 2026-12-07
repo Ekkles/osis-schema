@@ -17,8 +17,9 @@ from xml.sax.saxutils import quoteattr
 
 NS = "https://crosswire.org/osis/versification"
 Q = "{" + NS + "}"
-# Names the 2006 manual reserved for systems the registry holds under another name.
-ALIASES = [("Vulgate", "Vulg")]
+# Other names for registered systems, written to index.xml as <alias>. None at present:
+# the 2006 manual's "Vugl" (Vulgate) is SWORD's Vulg.
+ALIASES = []
 
 def strip_comments(s):
     s = re.sub(r"/\*.*?\*/", " ", s, flags=re.S)
