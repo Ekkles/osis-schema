@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Manual erratum 16.1: must not validate: grain parameters in round brackets are invalid -->
+<!-- Manual erratum E11: must not validate: grain parameters in round brackets are invalid -->
 <osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
   <osisText osisIDWork="Test" xml:lang="en">
     <header><work osisWork="Test"/></header>

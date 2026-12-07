@@ -36,7 +36,7 @@ The other names reserved in 2006 are settled as follows:
 
 - **Vugl** was a misspelling. The Vulgate's system is `Vulg`.
 - **Loeb** is not encoded. It names the citation schemes of classical literature, which are not arranged by book, chapter and verse.
-- **NA27** follows the Nestle-Aland numbering as recorded in STEPBible's Translators Amalgamated Greek NT (TAGNT). Its verse count for Acts 19 is still to be verified against a printed NA27 (section 21.4).
+- **NA27** follows the Nestle-Aland numbering as recorded in STEPBible's Translators Amalgamated Greek NT (TAGNT). It differs from KJVA in five places. One changes a verse count: Acts 19 has 40 verses, because the words English Bibles number 19:41 belong to 19:40 (the SBL Greek New Testament numbers them the same way). The others are whole-verse differences in 2 Corinthians 13, Philippians 1, 3 John and Revelation 12.
 
 ### 21.2. What a registry entry holds
 
@@ -78,5 +78,5 @@ Section 17's advice stands: a Bible that differs from a standard system only in 
 ### 21.4. Open questions
 
 - SWORD's `MT` system has no mapping rules, so it treats MT numbering as KJV numbering where they differ (MT Gen 32:1 is KJV Gen 31:55). `SamPent`, which follows MT's numbering, inherits this. Adding MT-to-KJVA rules would correct both.
-- NA27's verse count for Acts 19 (40 or 41 verses) is to be verified against a printed NA27.
+- NA27 was derived from TAGNT, not from a printed edition. A check of the whole system against a printed NA27 is still recommended.
 - The registry's location and namespace (`https://crosswire.org/osis/versification`) are for CrossWire to confirm.

@@ -69,9 +69,9 @@ EDITS = [
      f"- ISO 639: {ISO639}, or\n- IANA: {IANA}"),
     ("Links", "##### 7.2.14.1. subject classification systems", "The osis-editors address no longer works.",
      "notify the OSIS editors (osis-editors@bibletechnologieswg.org)", "notify the sword-devel mailing list (sword-devel@crosswire.org)"),
-    ("Found in conversion", "## 7. work", "Misspelled end tag `</identifer>` in the work example (twice).",
+    ("E12", "## 7. work", "Misspelled end tag `</identifer>` in the work example (twice).",
      "</identifer>", "</identifier>", 2),
-    ("Found in conversion", "#### 7.2.10. description", "Misspelled start tag `<decription>`.",
+    ("E12", "#### 7.2.10. description", "Misspelled start tag `<decription>`.",
      "<decription>", "<description>"),
     # ---- #25 head in div
     ("#25", "### 7.5. The div Element", "`head` is not allowed directly in `div`; the examples now use `title`.",
@@ -115,11 +115,11 @@ EDITS = [
     ("#58", "### 13.17. w", "`<word>` is not an OSIS element; also a missing quotation mark.",
      "<word gloss=\"s:H325>Ahasuerus</word>", "<w gloss=\"s:H325\">Ahasuerus</w>"),
     # ---- section 16
-    ("Found in conversion", None, "Chapter 16 was numbered as a section of chapter 15 in the 2006 document's outline.",
+    ("E15", None, "Chapter 16 was numbered as a section of chapter 15 in the 2006 document's outline.",
      "### 16. osisRefs", "## 16. osisRefs"),
-    ("Found in conversion", "### 16.1. Fine Grained References", "Grain parameters are written in square brackets, as in Appendix K.4 and the schema; round brackets are invalid.",
+    ("E11", "### 16.1. Fine Grained References", "Grain parameters are written in square brackets, as in Appendix K.4 and the schema; round brackets are invalid.",
      "    grainType(parameters)", "    grainType[parameters]"),
-    ("Found in conversion", "### 16.1. Fine Grained References", None,
+    ("E11", "### 16.1. Fine Grained References", None,
      "    Matt.1.1@cp(3)-Matt.1.1@cp(12)", "    Matt.1.1@cp[3]-Matt.1.1@cp[12]"),
     ("#53", "### 16.1. Fine Grained References", "Documented the occurrence number of a string grain, and the 2.1.2 grain changes (#51, #52).",
      "If the string is not found, the user agent must warn the user, and may offer to suggest a best guess (for example, by searching again while ignoring case, whitespace, punctuation, accents, spelling variation, etc).",
@@ -128,7 +128,7 @@ EDITS = [
      "Please join the OSIS Users' Group. To do so, send mail to osis-user@whi.wts.edu, setting the Subject line to \"subscribe\". Online information about OSIS is also available at http://www.bibletechnologies.org and http://www.bibletechnologieswg.org.",
      f"Please join the sword-devel mailing list ({LIST}), where OSIS is now discussed. Online information about OSIS is available at https://crosswire.org/osis/."),
     # ---- Appendix A
-    ("Found in conversion", "- `a`:", "Attribute name `subtype` is `subType`.", "**subtype**", "`subType`"),
+    ("E14", "- `a`:", "Attribute name `subtype` is `subType`.", "**subtype**", "`subType`"),
     # ---- Appendix B
     ("Links", "### Appendix B.1 Global attributes", "Language and country code addresses updated; RFC 1766 is now BCP 47.",
      "particularly IETF RFC 1766, **Tags for the Identification of Languages.**",
@@ -165,14 +165,14 @@ EDITS = [
      "- `sub` Use for subparts of a title.",
      "- `sub` Use for subparts of a title.\n\nTwo custom values are in common use and are recommended, so that software can expect one spelling: `x-chapterLabel`, for a chapter label such as \"Chapter 3\" (USFM `\\cl`), and `x-chapterDescription`, for a description of a chapter's contents (USFM `\\cd`)."),
     # ---- Appendix F
-    ("#39", "## Appendix F USFM to OSIS Mapping", "`\\cl` maps to `title[@type=\"x-chapterLabel\"]` (was the misspelled and invalid `title type=\"chatperLabel\"`).",
+    ("E13", "## Appendix F USFM to OSIS Mapping", "`\\cl` maps to `title[@type=\"x-chapterLabel\"]` (was the misspelled and invalid `title type=\"chatperLabel\"`).",
      "| title type=\"chatperLabel\" |", "| `title[@type=\"x-chapterLabel\"]` |"),
     ("#64", "## Appendix F USFM to OSIS Mapping", "`\\nd` row points to the note in section 13.4.",
      "| `nd` | `divineName` | nd...nd\\* - Character - Name of Deity |",
      "| `nd` | `divineName` (see the note in section 13.4) | nd...nd\\* - Character - Name of Deity |"),
     ("#56", "#### Appendix D.1.1 English Editions (prefix \"en:\")", "Added English translations published after 2006.",
      "- `YLT` Young's Literal Translation of the Bible",
-     "- `YLT` Young's Literal Translation of the Bible\n\nAdded in OSIS 2.1.2, for translations published after the 2006 list:\n\n- `BSB` Berean Standard Bible\n- `CEB` Common English Bible\n- `CSB` Christian Standard Bible\n- `EHV` Evangelical Heritage Version\n- `LEB` Lexham English Bible\n- `MEV` Modern English Version\n- `NABRE` New American Bible, Revised Edition\n- `NRSVue` New Revised Standard Version, Updated Edition\n- `TLV` Tree of Life Version"),
+     "- `YLT` Young's Literal Translation of the Bible\n\nAdded in OSIS 2.1.2, for translations published after the 2006 list:\n\n- `BSB` Berean Standard Bible\n- `CEB` Common English Bible\n- `CSB` Christian Standard Bible\n- `EHV` Evangelical Heritage Version\n- `ENCV` English New Covenant Version (https://encv.bible)\n- `LEB` Lexham English Bible\n- `MEV` Modern English Version\n- `NABRE` New American Bible, Revised Edition\n- `NRSVue` New Revised Standard Version, Updated Edition\n- `TLV` Tree of Life Version"),
     ("Links", "## Appendix G USMARC Relator Codes", "Relator code list moved.",
      "http://lcweb.loc.gov/marc/relators/re0002r1.html.", "https://id.loc.gov/vocabulary/relators.html."),
     # ---- #54
@@ -327,8 +327,8 @@ def build():
     p = ["## Appendix P Corrections in this edition", "",
          "This appendix answers #61, which asked for a list of corrections. Each correction is marked in the Markdown "
          "source with a comment naming its item, such as `<!-- 2.1.2: #57 -->`. Item numbers are those of the OSIS 2.1.2 "
-         "proposal. \"Links\" are addresses that no longer work, replaced by their current equivalents. \"Found in "
-         "conversion\" are errors found while converting the manual, not filed as requests.", "",
+         "proposal; E11–E15 are errors found while converting the manual. \"Links\" are addresses that no longer "
+         "work, replaced by their current equivalents.", "",
          "### Appendix P.1 Corrections made", "",
          "| Item | Where | Correction |", "|---|---|---|"]
     for item, sec, desc in log:

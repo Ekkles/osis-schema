@@ -526,7 +526,7 @@ The elements that can appear in the `work` element are organized in the OSIS sch
 
 Each `work` element describes a single publication using several pieces of information, primarily `title`, `creator`, `date`, `publisher`, `identifier` and `language`. There are additional standard "Dublin Core" fields that can be used, plus a few OSIS-specific additions (further information on the Dublin Core system may be found at http://www.dublincore.org). All of the elements in `work` may be repeated as necessary, but must be encoded in the order shown here. For example:
 
-<!-- 2.1.2: Found in conversion -->
+<!-- 2.1.2: E12 -->
 ```xml
 <work osisWork="thisWork">
     <title>New International Version</title>
@@ -726,7 +726,7 @@ An account of the content of the resource.
 
 Examples of `description` include, but are not limited to: an abstract, table of contents, reference to a graphical representation of content or a free-text account of the content.
 
-<!-- 2.1.2: Found in conversion -->
+<!-- 2.1.2: E12 -->
 ```xml
 <description>This encoding of the first New Testament printed in the
 colonies of the United States follows the spelling conventions of that
@@ -2973,7 +2973,7 @@ Most users will not expect to see `Matt.1.1` or similar forms of verse reference
 
 ## 16. osisRefs
 
-<!-- 2.1.2: Found in conversion -->
+<!-- 2.1.2: E15 -->
 
 An `osisRef` is very much like an `osisID`. The fundamental difference is that while an `osisID` **identifies** the actual occurrence of canonical text, an `osisRef` is used to **refer** to canonical text from somewhere else. For example, a footnote (particularly one of type="crossReference") may refer to a related passage, or a section heading in Mark may include references to the parallel passages in Matthew and Luke; in such cases an `osisRef` rather than an `osisID` is used.
 
@@ -3013,7 +3013,7 @@ It is permissible for `osisRef` values, including those on either side of a hyph
 
 To refer to specific locations within a named canonical reference element, give the `osisID` as usual, followed by a "grain identifier", which consists of the character "@", and then an identifier for the portion desired. Such identifiers are of the form:
 
-<!-- 2.1.2: Found in conversion -->
+<!-- 2.1.2: E11 -->
 ```xml
     grainType[parameters]
 ```
@@ -3026,7 +3026,7 @@ Markup does not imply a space for purposes of counting even if it may for purpos
 
 To address a range of code points, the operator must be written as a range, thus:
 
-<!-- 2.1.2: Found in conversion -->
+<!-- 2.1.2: E11 -->
 ```xml
     Matt.1.1@cp[3]-Matt.1.1@cp[12]
 ```
@@ -3369,7 +3369,7 @@ The other names reserved in 2006 are settled as follows:
 
 - **Vugl** was a misspelling. The Vulgate's system is `Vulg`.
 - **Loeb** is not encoded. It names the citation schemes of classical literature, which are not arranged by book, chapter and verse.
-- **NA27** follows the Nestle-Aland numbering as recorded in STEPBible's Translators Amalgamated Greek NT (TAGNT). Its verse count for Acts 19 is still to be verified against a printed NA27 (section 21.4).
+- **NA27** follows the Nestle-Aland numbering as recorded in STEPBible's Translators Amalgamated Greek NT (TAGNT). It differs from KJVA in five places. One changes a verse count: Acts 19 has 40 verses, because the words English Bibles number 19:41 belong to 19:40 (the SBL Greek New Testament numbers them the same way). The others are whole-verse differences in 2 Corinthians 13, Philippians 1, 3 John and Revelation 12.
 
 ### 21.2. What a registry entry holds
 
@@ -3411,7 +3411,7 @@ Section 17's advice stands: a Bible that differs from a standard system only in 
 ### 21.4. Open questions
 
 - SWORD's `MT` system has no mapping rules, so it treats MT numbering as KJV numbering where they differ (MT Gen 32:1 is KJV Gen 31:55). `SamPent`, which follows MT's numbering, inherits this. Adding MT-to-KJVA rules would correct both.
-- NA27's verse count for Acts 19 (40 or 41 verses) is to be verified against a printed NA27.
+- NA27 was derived from TAGNT, not from a printed edition. A check of the whole system against a printed NA27 is still recommended.
 - The registry's location and namespace (`https://crosswire.org/osis/versification`) are for CrossWire to confirm.
 
 ## 22. Checking a document: the rule file and tools
@@ -3473,7 +3473,7 @@ Fuller explanations of all these elements are provided in the main body of this 
 
    Attributes of the `<a>` element:
 
-   `annotateRef`, `annotateType`, `canonical`, `editions`, `href`, `ID`, `n`, `osisID`, `resp`, `script`, `type`, `subType`, `xml:lang`, `xml:space` <!-- 2.1.2: Found in conversion -->
+   `annotateRef`, `annotateType`, `canonical`, `editions`, `href`, `ID`, `n`, `osisID`, `resp`, `script`, `type`, `subType`, `xml:lang`, `xml:space` <!-- 2.1.2: E14 -->
 
 - `abbr`: Abbreviations should be encoded using this element. The `expansion` attribute records the full form of what was abbreviated.
 
@@ -4653,6 +4653,7 @@ Added in OSIS 2.1.2, for translations published after the 2006 list:
 - `CEB` Common English Bible
 - `CSB` Christian Standard Bible
 - `EHV` Evangelical Heritage Version
+- `ENCV` English New Covenant Version (https://encv.bible)
 - `LEB` Lexham English Bible
 - `MEV` Modern English Version
 - `NABRE` New American Bible, Revised Edition
@@ -4886,7 +4887,7 @@ The mapping table lists the USFM marker first, followed by an XPath that describ
 
 <!-- 2.1.2: #64 -->
 
-<!-- 2.1.2: #39 -->
+<!-- 2.1.2: E13 -->
 
 ### Appendix F.1 Notes on \b, \m, and \mi
 
@@ -5213,7 +5214,7 @@ Be aware that these elements may be removed without warning from future editions
 
 ## Appendix P Corrections in this edition
 
-This appendix answers #61, which asked for a list of corrections. Each correction is marked in the Markdown source with a comment naming its item, such as `<!-- 2.1.2: #57 -->`. Item numbers are those of the OSIS 2.1.2 proposal. "Links" are addresses that no longer work, replaced by their current equivalents. "Found in conversion" are errors found while converting the manual, not filed as requests.
+This appendix answers #61, which asked for a list of corrections. Each correction is marked in the Markdown source with a comment naming its item, such as `<!-- 2.1.2: #57 -->`. Item numbers are those of the OSIS 2.1.2 proposal; E11–E15 are errors found while converting the manual. "Links" are addresses that no longer work, replaced by their current equivalents.
 
 ### Appendix P.1 Corrections made
 
@@ -5232,8 +5233,8 @@ This appendix answers #61, which asked for a list of corrections. Each correctio
 | A2 | 5. XML and OSIS declarations | The promised schema for versification systems is now the versification registry (chapter 21). |
 | Links | 5. XML and OSIS declarations | ISO 639 and IANA language-code addresses updated. |
 | Links | 7.2.14.1. subject classification systems | The osis-editors address no longer works. |
-| Found in conversion | 7. work | Misspelled end tag `</identifer>` in the work example (twice). |
-| Found in conversion | 7.2.10. description | Misspelled start tag `<decription>`. |
+| E12 | 7. work | Misspelled end tag `</identifer>` in the work example (twice). |
+| E12 | 7.2.10. description | Misspelled start tag `<decription>`. |
 | #25 | 7.5. The div Element | `head` is not allowed directly in `div`; the examples now use `title`. |
 | #23 | 8.1.1. Elements allowed in p elements | `p` is milestoneable from 2.1.2. |
 | #24 | 10. Elements that cross other elements | `div` added to the list of milestoneable elements (the schema always allowed it); `p` and `supplied` added for 2.1.2. |
@@ -5243,18 +5244,18 @@ This appendix answers #61, which asked for a list of corrections. Each correctio
 | #64 | 13.4. divineName | `divineName` is not the same as USFM's `\nd`. |
 | #58 | 13.14. seg | `<word>` is not an OSIS element; the word element is `w`. |
 | #58 | 13.17. w | `<word>` is not an OSIS element; also a missing quotation mark. |
-| Found in conversion | whole manual | Chapter 16 was numbered as a section of chapter 15 in the 2006 document's outline. |
-| Found in conversion | 16.1. Fine Grained References | Grain parameters are written in square brackets, as in Appendix K.4 and the schema; round brackets are invalid. |
+| E15 | whole manual | Chapter 16 was numbered as a section of chapter 15 in the 2006 document's outline. |
+| E11 | 16.1. Fine Grained References | Grain parameters are written in square brackets, as in Appendix K.4 and the schema; round brackets are invalid. |
 | #53 | 16.1. Fine Grained References | Documented the occurrence number of a string grain, and the 2.1.2 grain changes (#51, #52). |
 | Links | 18. Conclusion | The OSIS Users' Group and bibletechnologies addresses no longer work. |
-| Found in conversion | Appendix A, a | Attribute name `subtype` is `subType`. |
+| E14 | Appendix A, a | Attribute name `subtype` is `subType`. |
 | Links | Appendix B.1 Global attributes | Language and country code addresses updated; RFC 1766 is now BCP 47. |
 | Links | Appendix B.2.2 date | GeoCities closed in 2009; Gregorian and Julian links replaced. |
 | #33 | Appendix B.2.2 date | Ethiopian calendar added in 2.1.2. |
 | Links | Appendix B.2.5 language | Language-code addresses updated. |
 | #37 | Appendix B.2.7 name | Name types ethnic, book and calendric added in 2.1.2. |
 | #39 | Appendix B.2.10 titles | Recommended custom values for chapter labels and descriptions. |
-| #39 | Appendix F USFM to OSIS Mapping | `\cl` maps to `title[@type="x-chapterLabel"]` (was the misspelled and invalid `title type="chatperLabel"`). |
+| E13 | Appendix F USFM to OSIS Mapping | `\cl` maps to `title[@type="x-chapterLabel"]` (was the misspelled and invalid `title type="chatperLabel"`). |
 | #64 | Appendix F USFM to OSIS Mapping | `\nd` row points to the note in section 13.4. |
 | #56 | Appendix D.1.1 English Editions (prefix "en:") | Added English translations published after 2006. |
 | Links | Appendix G USMARC Relator Codes | Relator code list moved. |
