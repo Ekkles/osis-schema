@@ -35,7 +35,7 @@
        versification registry (versification/*.xml): PssSol 1En Odes EsthGr AddPs EpLao. -->
   <sch:let name="books" value="' PssSol 1En Odes EsthGr AddPs EpLao Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Bar AddDan PrAzar Bel SgThree Sus 1Esd 2Esd AddEsth EpJer Jdt 1Macc 2Macc 3Macc 4Macc PrMan Sir Tob Wis '"/>
   <!-- Versification names: the systems in versification/index.xml, then Loeb, which the 2006 manual reserved but the registry does not encode. -->
-  <sch:let name="v11n" value="' KJV Leningrad MT KJVA NRSV NRSVA Synodal SynodalProt Vulg German Luther Catholic Catholic2 LXX Orthodox Calvin DarbyFr Segond Loeb '"/>
+  <sch:let name="v11n" value="' KJV Leningrad MT KJVA NRSV NRSVA Synodal SynodalProt Vulg German Luther Catholic Catholic2 LXX Orthodox Calvin DarbyFr Segond NA27 SamPent Loeb '"/>
   <!-- Does the document contain verses? R4 only applies to Bibles. -->
   <sch:let name="isBible" value="boolean(//o:verse)"/>
 
