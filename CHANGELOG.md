@@ -40,6 +40,9 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - E7: `xml.xsd` is imported from a local copy (W3C's 2009 version, shipped beside the schema), so validation works offline.
 - The documentation link in the schema points to https://crosswire.org/osis/.
 
+### Tools
+- `tools/osis-fix.py`: lists problems with line numbers in a tab-separated log and, on request, writes a fixed copy: milestones that only repeat their container's osisID, repeated note osisIDs, empty elements, bare `type` values, old schemaLocations. Tested in `tests/fix/` (exact expected output for each case).
+
 ### Breaking fixes (branch `breaking-fixes`, awaiting the sword-devel decision)
 - #7, #8, #9: custom `type` values on `rdg`, `l` and `lg` must start with `x-`; `lg` regains its one listed value, `doxology`. In the 38-file survey this affects one file (`l type="acrostic"`, 22 times).
 - E1: an empty `<osis/>` is no longer valid. No surveyed file is affected.

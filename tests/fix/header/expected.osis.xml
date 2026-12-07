@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><revisionDesc><date>2026-12-07</date><p/></revisionDesc><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1"><verse osisID="Gen.1.1">a b</verse></chapter></div>
+  </osisText>
+</osis>

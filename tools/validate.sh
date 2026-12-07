@@ -25,4 +25,13 @@ if python3 -c "import lxml" 2>/dev/null; then
 else
   echo "skip rules (python3-lxml not installed)"
 fi
+# osis-fix.py: each tests/fix/<case>/ holds input.osis.xml, args and the exact expected output.
+if python3 -c "import lxml" 2>/dev/null; then
+  for d in tests/fix/*/; do
+    out=$(mktemp -d)
+    python3 tools/osis-fix.py fix "$d/input.osis.xml" -o "$out" -q $(cat "$d/args") >/dev/null
+    if cmp -s "$out/input.fixed.osis.xml" "$d/expected.osis.xml"; then echo "ok   fix   $d"; else echo "FAIL fix   $d"; bad=1; fi
+    rm -rf "$out"
+  done
+fi
 exit $bad

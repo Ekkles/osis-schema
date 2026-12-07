@@ -18,7 +18,7 @@ Released files will be published at `https://crosswire.org/osis/`.
 | `versification/` | versification registry and its schema (A2) |
 | `tests/` | must-pass and must-fail documents |
 | `manual/` | the user manual, converted to Markdown, with errata |
-| `tools/` | `validate.sh` (runs all tests), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files) |
+| `tools/` | `validate.sh` (runs all tests), `osis-fix.py` (finds and fixes common problems), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files) |
 | `reports/` | survey results |
 
 ## Checking a document
@@ -28,6 +28,26 @@ A document is conformant OSIS 2.1.2 when it is valid against `schema/osisCore.2.
     tools/check-rules.py MyBible.osis.xml
 
 `check-rules.py` needs Python 3 with lxml. The rule file is ISO Schematron with the XSLT 1.0 query binding, so any Schematron processor can run it. Errors make a document non-conformant; warnings flag likely mistakes. A 25 MB Bible takes about a minute.
+
+## Finding and fixing problems before a build
+`tools/osis-fix.py` finds the problems the rule file reports, with line numbers, and fixes the ones that are safe to fix. It never changes the original: fixes go to a copy named `<name>.fixed.osis.xml`, and every finding goes to a tab-separated log.
+
+    tools/osis-fix.py check MyBible.osis.xml                 # list problems; exit 1 if errors remain
+    tools/osis-fix.py fix MyBible.osis.xml --all -o fixed/   # write fixed copy and log
+    tools/osis-fix.py fix *.osis.xml --empty --log all.tsv   # one fix group, one log for many files
+
+| Option | Fixes |
+| --- | --- |
+| `--dup-milestones` | milestones that only repeat their container's osisID (a start with no end, or a start-and-end pair inside the container) |
+| `--dup-notes` | repeated osisIDs on notes: later copies get `_2`, `_3`, ... |
+| `--empty` | empty `title`, `p`, `l`, `note` and similar elements (not in the header; never a `w` with `lemma` or `morph`) |
+| `--x-prefix` | bare custom `type` values on `l`, `lg`, `rdg` get `x-` (2.1.2 #7–#9) |
+| `--schema-location URL` | sets the schemaLocation, e.g. to `https://crosswire.org/osis/osisCore.2.1.2.xsd` |
+| `--all` | all of the above except `--schema-location` |
+
+Left for a person, and only reported: unclosed or unmatched milestones, repeated osisIDs on verses and chapters, verses outside their chapter, empty elements in the header, and files that are not well-formed XML.
+
+The copy is the same XML as the original apart from the fixes. Bytes outside the root element and Windows line endings are kept; inside, unchanged markup may be respelled (`<lb />` becomes `<lb/>`, single-quoted attributes become double-quoted). If the repository's schema is present, the tool also checks that the fixed copy has no more schema errors than the original, and logs it if it does.
 
 ## Licence
 The same terms as OSIS 2.1.1, carried forward unchanged. The 2.1.1 schema states: "While freely available for all purposes, it is requested that use of the schemas be acknowledged as appropriate and that problems or suggestions for improvements be forwarded to the project." W3C's `xml.xsd` keeps W3C's own terms.

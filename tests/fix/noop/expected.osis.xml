@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A clean document: fix with no options must leave it byte-for-byte unchanged. -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"><title>Test &amp; check</title></work></header>
+    <div type="book" osisID="Gen">
+      <chapter osisID="Gen.1">
+        <verse osisID="Gen.1.1">“In the beginning” &lt;God&gt; created<note type="explanation">Heb. <hi type="italic">bara</hi></note>.</verse>
+      </chapter>
+    </div>
+  </osisText>
+</osis>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.bibletechnologies.net/2003/OSIS/namespace http://www.bibletechnolgologies.net/OSIS/osisCore.2.1.xsd">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen"><div osisID="Gen" sID="gen2" type="book"/>
+      <chapter osisID="Gen.1">
+        <title type="main"></title>
+        <verse osisID="Gen.1.1">In the beginning<note type="crossReference" osisID="Gen.1.1!crossReference.a">Ps.1.1</note> God<note type="crossReference" osisID="Gen.1.1!crossReference.a">John.1.1</note> created.<p/> The end.</verse>
+        <lg><l type="acrostic">Aleph</l><l>x</l></lg>
+        <verse osisID="Gen.1.2">The earth<w lemma="strong:H776"/> was <q sID="q1"/>formless.</verse>
+      </chapter>
+    </div>
+  </osisText>
+</osis>

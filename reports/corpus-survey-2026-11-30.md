@@ -64,3 +64,19 @@ One file became valid through #6 (`work` children in any order).
 | R7 | error | 9 | 190 | empty `title`, `p`, `l` and `note` |
 
 R6, R8, R9 and R12 found nothing. With the exemption for `w` carrying `lemma` or `morph`, R7 no longer flags the KJV's 8,033 empty `w` elements per edition. The slowest file, a 28 MB cross-reference work, took about two minutes.
+
+## osis-fix.py run (7 December 2026)
+`osis-fix.py fix --all` over the 34 files (27 well-formed).
+
+| Finding | Fixed | Left for a person |
+| --- | --- | --- |
+| Milestones repeating their container's osisID (R1/R3) | 3,416 in 3 files | — |
+| Repeated note osisIDs (R3) | included above | — |
+| Repeated osisIDs on verses and other elements (R3) | — | 15 in 2 files |
+| Empty elements (R7) | 187 in 7 files | 3 in the header |
+| Bare `l type` value (#8) | 22 in 1 file | — |
+| Unclosed or unmatched milestones (R1) | — | 9,936 in 3 files |
+| Old or misspelled schemaLocation | (not requested) | 24 files |
+| Not well-formed XML | — | 7 files |
+
+No fixed copy has more schema errors than its original. With no fixes requested, all 27 copies are the same XML as their originals (12 byte-for-byte; the rest differ only in how unchanged tags are spelled).
