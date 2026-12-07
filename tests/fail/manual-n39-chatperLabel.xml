@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manual erratum #39: must not validate: title type chatperLabel (Appendix F, 2006) is invalid -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps"><title type="chatperLabel">Psalm 1</title><p>x</p></div>
+  </osisText>
+</osis>

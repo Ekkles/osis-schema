@@ -69,4 +69,9 @@ if python3 -c "import lxml" 2>/dev/null; then
     rm -rf "$out"
   done
 fi
+# Manual: the 2.1.2 manual is rebuilt from the converted 2006 manual exactly, and its marked examples are valid.
+if python3 -c "import lxml" 2>/dev/null; then
+  python3 tools/manual/build-manual.py --check && echo "ok   manual build" || { echo "FAIL manual build"; bad=1; }
+  python3 tools/manual/check-examples.py | sed 's/^/manual /' ; [ "${PIPESTATUS[0]}" -eq 0 ] || bad=1
+fi
 exit $bad

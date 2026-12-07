@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manual erratum #53: must validate: a string grain with an occurrence number -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps"><p><reference osisRef="Ps.1.1@s[the][2]">x</reference></p></div>
+  </osisText>
+</osis>

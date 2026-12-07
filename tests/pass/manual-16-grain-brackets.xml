@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manual erratum 16.1: must validate: grain parameters in square brackets -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps"><p><reference osisRef="Ps.1.1@cp[3]-Ps.1.1@cp[12]">x</reference></p></div>
+  </osisText>
+</osis>

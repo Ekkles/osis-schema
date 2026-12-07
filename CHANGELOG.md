@@ -64,7 +64,7 @@ Optional elements with TEI's names and meanings. No document valid before is aff
 - `rdg type` gains `ketiv` and `qere` (#43); more than two variants are simply more `rdg` elements in one `app` (#44).
 - `cert` is high, medium, low or unknown.
 - Rule R11: `wit` and `source` must name declared witnesses (error; libxml2 does not check ID references itself); a reading in a variation unit should say whose it is (warning). R7 now also covers empty `supplied`, `unclear`, `damage` and `lem`.
-- Display guidance for the manual (stage 4): show supplied text in square brackets and a gap as an ellipsis, so software that ignores the new elements still shows what is reconstructed.
+- Display guidance is in the manual, section 20.5: supplied text in square brackets, a gap as an ellipsis, readings other than the printed one kept apart from the text.
 
 ### Reserved versification names
 - NA27 (`versification/osis/NA27.xml`): Nestle-Aland 27 numbering from STEPBible TAGNT (CC BY 4.0) references, with whole-verse mappings to KJVA.
@@ -80,6 +80,13 @@ Optional elements with TEI's names and meanings. No document valid before is aff
 
 ### Tools
 - `tools/osis-fix.py`: lists problems with line numbers in a tab-separated log and, on request, writes a fixed copy: milestones that only repeat their container's osisID, repeated note osisIDs, empty elements, bare `type` values, old schemaLocations. Tested in `tests/fix/` (exact expected output for each case).
+
+### User's manual (stage 4): `manual/`
+- The 2006 OSIS 2.1.1 User's Manual converted from PDF to Markdown (`manual/OSIS-2.1.1-User-Manual.md`, unchanged apart from format), and an OSIS 2.1.2 edition generated from it (`manual/OSIS-2.1.2-User-Manual.md`) by `tools/manual/build-manual.py`.
+- Errata corrected in place and listed in Appendix P (#61): #25 (`title`, not `head`, in `div`), #24 (`div` in the list of milestoneable elements), #39 (`x-chapterLabel`, `x-chapterDescription`), #53 (string grain occurrence number), #54 (one `!` per extension), #55 (curly quotation marks in examples), #56 (English Bibles after 2006), #57 (`pb`, not `page`), #58 (`w`, not `word`), #59 (Psalm 7 `divineName`), #64 (`divineName` is not `\nd`), the Vulgate's name (`Vulg`), the misspelled schemaLocation, and dead links. Also corrected: grain parameters in round brackets (section 16.1), misspelled tags in two examples, `subtype` for `subType`, and chapter 16's heading level.
+- New chapters 19–22: the changes in 2.1.2, the textual-criticism elements with display guidance (supplied text in square brackets, a gap as an ellipsis, readings never merged into the text), the versification registry, and the rule file. Appendix A.1 lists the new elements.
+- The examples in the new chapters are validated by `tools/manual/check-examples.py`; the markup errata have pass and fail tests (`tests/*/manual-*`). `tools/validate.sh` checks both, and that the generated manual is up to date.
+- Open: the manual's copyright terms (© American Bible Society 2006, no licence stated), for CrossWire to confirm.
 
 ### Breaking fixes (branch `breaking-fixes`, awaiting the sword-devel decision)
 - #7, #8, #9: custom `type` values on `rdg`, `l` and `lg` must start with `x-`; `lg` regains its one listed value, `doxology`. In the 38-file survey this affects one file (`l type="acrostic"`, 22 times).

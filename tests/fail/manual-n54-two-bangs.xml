@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manual erratum #54: must not validate: an osisID extension with two exclamation marks is invalid -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps"><p><note osisID="Ps.4.1!title!note.a">x</note></p></div>
+  </osisText>
+</osis>

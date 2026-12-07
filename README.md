@@ -17,8 +17,8 @@ Released files will be published at `https://crosswire.org/osis/`.
 | `rules/` | `osisCore.2.1.2.sch`, the Schematron rule file (A1) for what XSD 1.0 cannot check |
 | `versification/` | the versification registry (A2): SWORD's 18 systems, one file each, with their mappings to KJVA |
 | `tests/` | must-pass and must-fail documents |
-| `manual/` | the user manual, converted to Markdown, with errata |
-| `tools/` | `validate.sh` (runs all tests), `osis-fix.py` (finds and fixes common problems), `v11n.py` (defines a versification system from a flat file), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files) |
+| `manual/` | the user manual: the 2006 manual converted to Markdown, and the 2.1.2 edition with errata corrected and the 2.1.2 changes documented (see `manual/README.md`) |
+| `tools/` | `validate.sh` (runs all tests), `osis-fix.py` (finds and fixes common problems), `v11n.py` (defines a versification system from a flat file), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files), `manual/` (converts and builds the manual) |
 | `reports/` | survey results |
 
 ## Checking a document
