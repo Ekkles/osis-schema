@@ -6,3 +6,4 @@ schema/.cw-latest-local.xsd
 *.osis.xml
 !tests/**/*.osis.xml
 reports/corpus-files.txt
+__pycache__/
