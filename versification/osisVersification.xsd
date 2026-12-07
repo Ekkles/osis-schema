@@ -60,6 +60,13 @@
             <xs:attribute name="mappingRules" type="xs:nonNegativeInteger" use="required"/>
           </xs:complexType>
         </xs:element>
+        <!-- Another name for a registered system. -->
+        <xs:element name="alias" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="name" type="xs:NMTOKEN" use="required"/>
+            <xs:attribute name="system" type="xs:NMTOKEN" use="required"/>
+          </xs:complexType>
+        </xs:element>
       </xs:sequence>
       <xs:attribute name="source" type="xs:string" use="optional"/>
     </xs:complexType>

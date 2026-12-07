@@ -26,7 +26,7 @@ else
   echo "skip rules (python3-lxml not installed)"
 fi
 # Versification registry: every file valid against its schema, and the rule file's list of names matches index.xml.
-for f in versification/*.xml; do
+for f in versification/*.xml versification/osis/*.xml; do
   xmllint --noout --schema versification/osisVersification.xsd "$f" >/dev/null 2>&1 && echo "ok   v11n  $f" || { echo "FAIL v11n  $f"; bad=1; }
 done
 for n in $(grep -o 'system name="[^"]*"' versification/index.xml | cut -d'"' -f2); do

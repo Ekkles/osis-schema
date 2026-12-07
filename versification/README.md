@@ -9,6 +9,7 @@ document can name its system and software other than SWORD can map between syste
 | `index.xml` | the registered systems |
 | `<Name>.xml` | one system: its books in order, the verses in each chapter, and its mapping to KJVA |
 | `osisVersification.xsd` | the schema for these files |
+| `osis/` | systems the 2006 manual reserved that SWORD lacks: NA27 and SamPent, each with its `.v11n` source, registry entry and SWORD header |
 | `contrib/` | contributed systems, defined as flat `.v11n` files with `tools/v11n.py` (see `contrib/README.md`) |
 
 The 18 systems are SWORD 1.9.0's: Calvin, Catholic, Catholic2, DarbyFr, German, KJV, KJVA, LXX, Leningrad, Luther, MT,
@@ -18,6 +19,18 @@ NRSV, NRSVA, Orthodox, Segond, Synodal, SynodalProt, Vulg. They are generated fr
 
 The Debian/Ubuntu `libsword-dev` package installs only 15 of SWORD 1.9.0's 19 `canon*.h` files; the library itself
 contains all 18 systems. The registry is built from the full source.
+
+## The names the 2006 manual reserved
+| Name | In the registry |
+| --- | --- |
+| NRSVA, KJV, LXX, MT, Synodal | SWORD systems of the same name |
+| Vulgate | an alias of SWORD's `Vulg` (`<alias>` in `index.xml`) |
+| NA27 | `osis/NA27.xml`. Verse counts from STEPBible's TAGNT (CC BY 4.0), whose references follow NRSV numbering and mark where Nestle-Aland differs; the only difference that changes a count is Acts 19 (40 verses). Mapped to KJVA at whole verses: Acts 19:40, 2 Cor 13:12–13, Phil 1:16–17 (the two verses are numbered the other way round), 3 John 1:15, Rev 12:18. Part-verse boundary differences are not mapped. To be checked against a printed NA27. |
+| SamPent | `osis/SamPent.xml`. Verse counts from the DT-UCPH Samaritan Pentateuch (CC BY-NC 4.0), which numbers the text in the MT system: every chapter has MT's verse count. It assigns no verse numbers to Exod 30:1–10 (a passage Samaritan manuscripts place after Exod 26:35) or Deut 34:2–3. No mapping rules, like SWORD's MT. |
+| Loeb | not encoded. The manual describes it as the system "used for most classical literature"; classical works are cited by section schemes of their own, not by book, chapter and verse. |
+
+SWORD's MT system has no mapping rules, so SWORD treats MT numbering as KJV numbering where they differ (for example
+MT Gen 32:1 is KJV Gen 31:55). SamPent inherits that. Adding MT-to-KJVA rules would fix both; that is a question for the list.
 
 ## A system file
 ```xml
@@ -51,6 +64,4 @@ KJV and KJVA map to each other without rules. To map between two other systems, 
 - The namespace, `https://crosswire.org/osis/versification`, is a proposal.
 - SWORD's `canon*.h` files are distributed under the GNU GPL version 2. The registry holds the same facts (book order,
   verse counts, verse correspondences) in another form. CrossWire should confirm the registry can carry the OSIS terms.
-- The 2006 manual also reserved NA27, SamPent, Vulgate and Loeb. SWORD has no NA27, SamPent or Loeb system; its Vulg
-  is presumably the manual's Vulgate.
 - Converting the registry to and from Paratext's `.vrs` files is not done yet.

@@ -23,3 +23,4 @@ jobs:
             python3 tools/v11n.py export $f -o /tmp/$n.v11n && python3 tools/v11n.py build /tmp/$n.v11n --namespace roundtrip -o /tmp/contrib >/dev/null 2>&1; done
           python3 tools/sword/test-headers.py /tmp/contrib/example
           python3 tools/sword/test-headers.py /tmp/contrib/roundtrip
+          python3 tools/sword/test-headers.py versification/osis

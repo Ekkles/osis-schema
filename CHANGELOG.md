@@ -46,6 +46,13 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - Checked against the compiled SWORD library by `tools/sword/verify-registry.py`: the books, the verse counts and the KJVA mapping of all 612,000 verses match. GitHub Actions repeats the check on every push.
 - `versification/README.md` explains how the mapping rules are read, and lists the open questions (namespace, the GPL terms of SWORD's headers, the 2006 names SWORD lacks, Paratext `.vrs` conversion).
 
+### Reserved versification names
+- NA27 (`versification/osis/NA27.xml`): Nestle-Aland 27 numbering from STEPBible TAGNT (CC BY 4.0) references, with whole-verse mappings to KJVA.
+- SamPent (`versification/osis/SamPent.xml`): the DT-UCPH Samaritan Pentateuch's numbering, which is MT's.
+- Vulgate: an alias of SWORD's Vulg in `versification/index.xml`.
+- Loeb: not encoded; it names classical-literature citation, not a Bible versification.
+- All built with `tools/v11n.py` and checked in SWORD by `tools/sword/test-headers.py`.
+
 ### Contributed versification systems
 - `tools/v11n.py`: define a system in a flat `.v11n` file (one line per book with its verse counts, optional mapping lines), check it, and build both a registry entry (`versification/contrib/<namespace>/`) and a SWORD header (`canon_user_<namespace>_<name>.h`). `from-vrs` converts Paratext `.vrs` books and verse counts; `export` turns a registered system back into a flat file.
 - `tools/sword/test-headers.py` compiles generated headers against libsword, registers them at run time and checks every verse's mapping. All 18 registered systems survive export and rebuild unchanged, and their rebuilt headers map identically in SWORD.

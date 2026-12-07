@@ -12,9 +12,13 @@ the rules SWORD uses to map the system onto KJVA. See versification/README.md fo
 rules are read.
 """
 import os, re, sys
+from xml.etree import ElementTree as ET
 from xml.sax.saxutils import quoteattr
 
 NS = "https://crosswire.org/osis/versification"
+Q = "{" + NS + "}"
+# Names the 2006 manual reserved for systems the registry holds under another name.
+ALIASES = [("Vulgate", "Vulg")]
 
 def strip_comments(s):
     s = re.sub(r"/\*.*?\*/", " ", s, flags=re.S)
@@ -112,6 +116,15 @@ def main():
     L = ['<?xml version="1.0" encoding="UTF-8"?>', f'<registry xmlns="{NS}" source="SWORD {version}">']
     for s in systems:
         L.append(f'  <system name="{s["name"]}" file="{s["name"]}.xml" books="{len(s["books"])}" mappingRules="{len(s["rules"])}"/>')
+    # Systems the 2006 manual reserved that SWORD lacks, defined in osis/ from .v11n files.
+    osis = os.path.join(out, "osis")
+    if os.path.isdir(osis):
+        for f in sorted(os.listdir(osis)):
+            if f.endswith(".xml"):
+                r = ET.parse(os.path.join(osis, f)).getroot()
+                L.append(f'  <system name="{r.get("name")}" file="osis/{f}" books="{len(r.findall(Q + "book"))}" mappingRules="{len(r.findall(".//" + Q + "map"))}"/>')
+    for alias, system in ALIASES:
+        L.append(f'  <alias name="{alias}" system="{system}"/>')
     L.append('</registry>')
     open(os.path.join(out, "index.xml"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print(f"{len(systems)} systems written to {out}")

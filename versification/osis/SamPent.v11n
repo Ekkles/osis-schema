@@ -1,0 +1,14 @@
+# name: SamPent
+# base: KJVA
+# Samaritan Pentateuch: chapter and verse numbering of the DT-UCPH Text-Fabric edition (Schorch et al.;
+# MS Dublin Chester Beatty 751 + MS Garizim 1), CC BY-NC 4.0. That edition numbers the text in the MT system:
+# every chapter has the same number of verses as MT. It assigns no verses to Exod 30:1-10 (in Samaritan
+# manuscripts that passage stands after Exod 26:35) or Deut 34:2-3.
+# The traditional Samaritan division into qissot is not a chapter-and-verse system and is not encoded here.
+# No mapping rules, as for SWORD's MT system, which this follows.
+[OT]
+Gen: 31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 54 33 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26
+Exod: 22 25 22 31 23 30 29 28 35 29 10 51 22 31 27 36 16 27 25 26 37 30 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38
+Lev: 17 16 17 35 26 23 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 46 34
+Num: 54 34 51 49 31 27 89 26 23 36 35 16 33 45 41 35 28 32 22 29 35 41 30 25 19 65 23 31 39 17 54 42 56 29 34 13
+Deut: 46 37 29 49 33 25 26 20 29 22 32 31 19 29 23 22 20 22 21 20 23 29 26 22 19 19 26 69 28 20 30 52 29 12
