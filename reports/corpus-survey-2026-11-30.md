@@ -70,8 +70,8 @@ R6, R8, R9 and R12 found nothing. With the exemption for `w` carrying `lemma` or
 
 | Finding | Fixed | Left for a person |
 | --- | --- | --- |
-| Milestones repeating their container's osisID (R1/R3) | 3,416 in 3 files | — |
-| Repeated note osisIDs (R3) | included above | — |
+| Milestones repeating their container's osisID (R1/R3) | 1,508 in 2 files | — |
+| Repeated note osisIDs (R3) | 1,908 in 2 files | — |
 | Repeated osisIDs on verses and other elements (R3) | — | 15 in 2 files |
 | Empty elements (R7) | 187 in 7 files | 3 in the header |
 | Bare `l type` value (#8) | 22 in 1 file | — |
