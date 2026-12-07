@@ -21,4 +21,5 @@ Released files will be published at `https://crosswire.org/osis/`.
 | `tools/` | `validate.sh`, `survey.py` (runs the schema and checks over a set of existing OSIS files) |
 | `reports/` | survey results |
 
-Licence: to be agreed with CrossWire.
+## Licence
+The same terms as OSIS 2.1.1, carried forward unchanged. The 2.1.1 schema states: "While freely available for all purposes, it is requested that use of the schemas be acknowledged as appropriate and that problems or suggestions for improvements be forwarded to the project." W3C's `xml.xsd` keeps W3C's own terms.
