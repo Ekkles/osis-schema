@@ -5,6 +5,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils
+      - run: sudo apt-get update && sudo apt-get install -y libxml2-utils python3-lxml
       - run: xmllint --noout schema/osisCore.2.1.2.xsd
       - run: tools/validate.sh

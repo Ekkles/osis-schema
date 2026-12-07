@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R7: an empty w carrying lemma is allowed -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Matt">
+      <chapter osisID="Matt.1"><verse osisID="Matt.1.1">The book<w lemma="strong:G3588"/> of <note>n</note></verse></chapter>
+    </div>
+  </osisText>
+</osis>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R12: paragraph milestones inside verses -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen">
+      <chapter osisID="Gen.1"><verse osisID="Gen.1.1">a<div type="paragraph" sID="p1"/>b</verse><verse osisID="Gen.1.2">c<div type="paragraph" eID="p1"/></verse></chapter>
+    </div>
+  </osisText>
+</osis>

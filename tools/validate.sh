@@ -15,4 +15,14 @@ for f in tests/pass/*.xml; do [ -e "$f" ] || continue
   xmllint --noout --schema "$L" "$f" >/dev/null 2>&1 && echo "ok   pass  $f" || { echo "FAIL pass  $f"; bad=1; }; done
 for f in tests/fail/*.xml; do [ -e "$f" ] || continue
   xmllint --noout --schema "$L" "$f" >/dev/null 2>&1 && { echo "FAIL fail  $f (validated, should not)"; bad=1; } || echo "ok   fail  $f"; done
+# Rule tests are XSD-valid documents: the rules check what the XSD cannot.
+for f in tests/rules/*/*.xml; do [ -e "$f" ] || continue
+  xmllint --noout --schema "$L" "$f" >/dev/null 2>&1 && echo "ok   xsd   $f" || { echo "FAIL xsd   $f"; bad=1; }; done
+
+# Rule file (ISO Schematron): tests/rules/pass must report no errors, tests/rules/fail/rNN-* must report rule RNN.
+if python3 -c "import lxml" 2>/dev/null; then
+  python3 tools/check-rules.py --tests || bad=1
+else
+  echo "skip rules (python3-lxml not installed)"
+fi
 exit $bad

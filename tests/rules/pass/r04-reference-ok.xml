@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R4: references that resolve -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen">
+      <chapter osisID="Gen.1"><verse osisID="Gen.1.1">See <reference osisRef="Gen.1.2">v. 2</reference> <reference osisRef="Gen.1.1-Gen.1.2">vv.</reference> <reference osisRef="Gen.1.2@s[light]-[good]">span</reference></verse><verse osisID="Gen.1.2">light good</verse></chapter>
+    </div>
+  </osisText>
+</osis>

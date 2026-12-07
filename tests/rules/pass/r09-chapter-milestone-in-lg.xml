@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R9: chapter milestones inside lg -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps">
+      <chapter sID="Ps.1" osisID="Ps.1"/><lg><l><verse osisID="Ps.1.1">a</verse></l><chapter eID="Ps.1"/></lg>
+    </div>
+  </osisText>
+</osis>

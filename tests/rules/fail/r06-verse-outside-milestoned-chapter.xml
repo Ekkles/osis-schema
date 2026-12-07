@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R6: milestoned verse Gen.1.2 placed inside milestoned chapter Gen.2 -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen">
+      <chapter sID="Gen.1" osisID="Gen.1"/><verse osisID="Gen.1.1">a</verse><chapter eID="Gen.1"/><chapter sID="Gen.2" osisID="Gen.2"/><verse osisID="Gen.1.2">b</verse><chapter eID="Gen.2"/>
+    </div>
+  </osisText>
+</osis>

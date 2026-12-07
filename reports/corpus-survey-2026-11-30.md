@@ -45,3 +45,22 @@ None point at crosswire.org.
 | Files valid before, invalid now | — | 0 |
 
 One file became valid through #6 (`work` children in any order).
+
+## Rule file run (7 December 2026)
+`tools/check-rules.py` with `rules/osisCore.2.1.2.sch` over the 27 well-formed files.
+
+| | Files |
+| --- | --- |
+| No findings | 10 |
+| No errors (warnings only) | 4 |
+| With errors | 13 |
+
+| Rule | Level | Files | Findings | What it found |
+| --- | --- | --- | --- | --- |
+| R1 | error | 3 | 11,045 | `q` start milestones never closed (10,975 in one file); unclosed `div` book milestones; a malformed verse `sID` |
+| R3 | error | 5 | 6,744 | the same `osisID` on a book `div` and on a start milestone inside it; reused cross-reference note IDs; a few repeated verses |
+| R4 | warning | 7 | 4,646 | references to verses a passage collection or cross-reference work does not itself hold; some genuine bad references |
+| R5 | warning | 2 | 115 | SWORD book names outside Appendix C (`EsthGr`, `Ps151`) |
+| R7 | error | 9 | 190 | empty `title`, `p`, `l` and `note` |
+
+R6, R8, R9 and R12 found nothing. With the exemption for `w` carrying `lemma` or `morph`, R7 no longer flags the KJV's 8,033 empty `w` elements per edition. The slowest file, a 28 MB cross-reference work, took about two minutes.

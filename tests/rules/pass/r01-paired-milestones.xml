@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R1: paired, ordered milestones -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Gen">
+      <chapter osisID="Gen.1"><verse sID="Gen.1.1" osisID="Gen.1.1"/>a<verse eID="Gen.1.1"/><q sID="q1"/>b<q eID="q1"/></chapter>
+    </div>
+  </osisText>
+</osis>

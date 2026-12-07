@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R9: a container chapter inside lg -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"/></header>
+    <div type="book" osisID="Ps">
+      <lg><chapter osisID="Ps.1"><verse osisID="Ps.1.1">a</verse></chapter></lg>
+    </div>
+  </osisText>
+</osis>

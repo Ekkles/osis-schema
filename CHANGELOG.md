@@ -48,5 +48,21 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - #31: Hebrew small, large and suspended letters need agreed value names.
 - #37: the proposed `sex` attribute on `name`, and #42's phonetic-scheme declaration, need a design.
 
-### Pending for the rule file
-- E10: a `div` inside `verse` must be in milestone form.
+### Rule file (A1): `rules/osisCore.2.1.2.sch`
+ISO Schematron, XSLT 1.0 query binding. Run after XSD validation; `tools/check-rules.py` runs it.
+
+| Rule | Checks | Level |
+| --- | --- | --- |
+| R1 | every `sID` has exactly one matching `eID` on the same element name, later in the document; no `sID` reused; no `eID` without an `sID` (E3) | error |
+| R3 | `osisID` values are unique in the document | error |
+| R4 | a reference with no work prefix, into a book the document holds, points at an `osisID` that exists (both ends of a range) | warning |
+| R5 | book names come from the manual's Appendix C list (a warning until the versification registry gives each system its own list) | warning |
+| R6 | a verse lies in the chapter its `osisID` names (container or milestoned chapters) | error |
+| R7 | `note`, `abbr`, `q`, `seg`, `title`, `w` and 14 other elements are not empty unless milestoned; a `w` carrying `lemma` or `morph` may be empty (#10, #11) | error |
+| R8 | at most one `divineName` in a `w` (#12) | error |
+| R9 | `chapter` inside `l`, `lg` or `list` only in milestone form (E4) | error |
+| R12 | `div` inside `verse` only in milestone form (E10) | error |
+
+Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition; R10 waits for the versification registry (A2); R11 waits for the textual-criticism elements (A3).
+
+Known limits: R3 compares whole `osisID` values, so a duplicate inside a multi-value `osisID` is not caught. R4 skips space-separated lists of references.
