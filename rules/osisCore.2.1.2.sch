@@ -11,7 +11,6 @@
 
   Not yet implemented:
     R2  milestone pairs crossing containers needlessly (needs a precise definition)
-    R10 declared versification is registered (waits for the versification registry, A2)
     R11 textual-criticism consistency (waits for the new elements, A3)
 
   Licence: the same terms as OSIS 2.1.1.
@@ -32,8 +31,11 @@
   <xsl:key name="chapterStart" match="*[local-name() = 'chapter'][@sID]" use="normalize-space(@osisID)"/>
   <xsl:key name="osisid" match="*[@osisID][not(@eID)]" use="normalize-space(@osisID)"/>
 
-  <!-- The OSIS 2.1.1 manual, Appendix C: normative book abbreviations. -->
-  <sch:let name="books" value="' Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Bar AddDan PrAzar Bel SgThree Sus 1Esd 2Esd AddEsth EpJer Jdt 1Macc 2Macc 3Macc 4Macc PrMan Sir Tob Wis '"/>
+  <!-- The OSIS 2.1.1 manual, Appendix C: normative book abbreviations, plus the further books in the
+       versification registry (versification/*.xml): PssSol 1En Odes EsthGr AddPs EpLao. -->
+  <sch:let name="books" value="' PssSol 1En Odes EsthGr AddPs EpLao Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Bar AddDan PrAzar Bel SgThree Sus 1Esd 2Esd AddEsth EpJer Jdt 1Macc 2Macc 3Macc 4Macc PrMan Sir Tob Wis '"/>
+  <!-- Versification names: the systems in versification/index.xml, then the names the 2006 manual reserved. -->
+  <sch:let name="v11n" value="' KJV Leningrad MT KJVA NRSV NRSVA Synodal SynodalProt Vulg German Luther Catholic Catholic2 LXX Orthodox Calvin DarbyFr Segond NA27 SamPent Vulgate Loeb '"/>
   <!-- Does the document contain verses? R4 only applies to Bibles. -->
   <sch:let name="isBible" value="boolean(//o:verse)"/>
 
@@ -90,13 +92,24 @@
   </sch:pattern>
 
   <sch:pattern id="books">
-    <!-- R5: book names come from the normative list. A warning until the versification registry (A2) gives each system its own list. -->
+    <!-- R5: book names come from the normative list or the versification registry. A warning: a document may use a book no registered system has. -->
     <sch:rule context="o:div[@type='book'][@osisID] | o:chapter[@osisID][not(@eID)] | o:verse[@osisID][not(@eID)]">
       <sch:let name="t" value="substring-before(concat(normalize-space(@osisID), ' '), ' ')"/>
       <sch:let name="id" value="concat(substring-after($t, ':'), substring($t, 1, number(not(contains($t, ':'))) * string-length($t)))"/>
       <sch:let name="book" value="substring-before(concat($id, '.'), '.')"/>
       <sch:assert id="R5-1" role="warning" test="contains($books, concat(' ', $book, ' '))">
-        R5: "<sch:value-of select="$book"/>" is not one of the normative OSIS book names.
+        R5: "<sch:value-of select="$book"/>" is not an OSIS book name in the manual or the versification registry.
+      </sch:assert>
+    </sch:rule>
+  </sch:pattern>
+
+  <sch:pattern id="versification">
+    <!-- R10: a refSystem of the form Bible.NAME names a registered versification system or a name the 2006 manual reserved.
+         A warning: 2.1.1 allowed any value, and SWORD takes the versification from the module's .conf file. -->
+    <sch:rule context="o:refSystem[starts-with(normalize-space(.), 'Bible.')]">
+      <sch:let name="n" value="substring-after(normalize-space(.), 'Bible.')"/>
+      <sch:assert id="R10-1" role="warning" test="contains($v11n, concat(' ', $n, ' '))">
+        R10: refSystem "<sch:value-of select="normalize-space(.)"/>" does not name a registered versification system.
       </sch:assert>
     </sch:rule>
   </sch:pattern>

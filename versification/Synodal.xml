@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<versification xmlns="https://crosswire.org/osis/versification" name="Synodal" base="KJVA"
+               source="SWORD 1.9.0: include/canon_synodal.h">
+  <book osisID="Gen" name="Genesis" abbrev="Gen" testament="OT" verses="31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26"/>
+  <book osisID="Exod" name="Exodus" abbrev="Exod" testament="OT" verses="22 25 22 31 23 30 25 32 35 29 10 51 22 31 27 36 16 27 25 26 36 31 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38"/>
+  <book osisID="Lev" name="Leviticus" abbrev="Lev" testament="OT" verses="17 16 17 35 19 30 38 36 24 20 47 8 59 56 33 34 16 30 37 27 24 33 44 23 55 46 34"/>
+  <book osisID="Num" name="Numbers" abbrev="Num" testament="OT" verses="54 34 51 49 31 27 89 26 23 36 35 15 34 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 39 17 54 42 56 29 34 13"/>
+  <book osisID="Deut" name="Deuteronomy" abbrev="Deut" testament="OT" verses="46 37 29 49 33 25 26 20 29 22 32 32 18 29 23 22 20 22 21 20 23 30 25 22 19 19 26 68 29 20 30 52 29 12"/>
+  <book osisID="Josh" name="Joshua" abbrev="Josh" testament="OT" verses="18 24 17 24 16 26 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 36"/>
+  <book osisID="Judg" name="Judges" abbrev="Judg" testament="OT" verses="36 23 31 24 31 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 25"/>
+  <book osisID="Ruth" name="Ruth" abbrev="Ruth" testament="OT" verses="22 23 18 22"/>
+  <book osisID="1Sam" name="I Samuel" abbrev="1Sam" testament="OT" verses="28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 43 15 23 28 23 44 25 12 25 11 31 13"/>
+  <book osisID="2Sam" name="II Samuel" abbrev="2Sam" testament="OT" verses="27 32 39 12 25 23 29 18 13 19 27 31 39 33 37 23 29 33 43 26 22 51 39 25"/>
+  <book osisID="1Kgs" name="I Kings" abbrev="1Kgs" testament="OT" verses="53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 53"/>
+  <book osisID="2Kgs" name="II Kings" abbrev="2Kgs" testament="OT" verses="18 25 27 44 27 33 20 29 37 36 21 21 25 29 38 20 41 37 37 21 26 20 37 20 30"/>
+  <book osisID="1Chr" name="I Chronicles" abbrev="1Chr" testament="OT" verses="54 55 24 43 26 81 40 40 44 14 47 40 14 17 29 43 27 17 19 8 30 19 32 31 31 32 34 21 30"/>
+  <book osisID="2Chr" name="II Chronicles" abbrev="2Chr" testament="OT" verses="17 18 17 22 14 42 22 18 31 19 23 16 22 15 19 14 19 34 11 37 20 12 21 27 28 23 9 27 36 27 21 33 25 33 27 23"/>
+  <book osisID="PrMan" name="Prayer of Manasses" abbrev="PrMan" testament="OT" verses="12"/>
+  <book osisID="Ezra" name="Ezra" abbrev="Ezra" testament="OT" verses="11 70 13 24 17 22 28 36 15 44"/>
+  <book osisID="Neh" name="Nehemiah" abbrev="Neh" testament="OT" verses="11 20 32 23 19 19 73 18 38 39 36 47 31"/>
+  <book osisID="1Esd" name="I Esdras" abbrev="1Esd" testament="OT" verses="58 31 24 63 70 34 15 92 55"/>
+  <book osisID="Tob" name="Tobit" abbrev="Tob" testament="OT" verses="22 14 17 21 22 18 17 21 6 13 18 22 18 15"/>
+  <book osisID="Jdt" name="Judith" abbrev="Jdt" testament="OT" verses="16 28 10 15 24 21 32 36 14 23 23 20 20 19 14 25"/>
+  <book osisID="Esth" name="Esther" abbrev="Esth" testament="OT" verses="22 23 15 17 14 14 10 17 32 3"/>
+  <book osisID="Job" name="Job" abbrev="Job" testament="OT" verses="22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 35 27 26 17"/>
+  <book osisID="Ps" name="Psalms" abbrev="Ps" testament="OT" verses="6 12 9 9 13 11 18 10 39 7 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 5 27 18 12 10 15 21 23 21 11 7 9 24 14 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 8 29 22 35 45 48 43 14 31 7 10 10 9 26 9 10 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 14 10 7 12 15 21 10 11 9 14 9 6 7"/>
+  <book osisID="Prov" name="Proverbs" abbrev="Prov" testament="OT" verses="33 22 35 29 23 35 27 36 18 32 31 28 26 35 33 33 28 25 29 30 31 29 35 34 28 28 27 28 27 33 31"/>
+  <book osisID="Eccl" name="Ecclesiastes" abbrev="Eccl" testament="OT" verses="18 26 22 17 19 12 29 17 18 20 10 14"/>
+  <book osisID="Song" name="Song of Solomon" abbrev="Song" testament="OT" verses="16 17 11 16 16 12 14 14"/>
+  <book osisID="Wis" name="Wisdom" abbrev="Wis" testament="OT" verses="16 24 19 20 24 27 30 21 19 21 27 28 19 31 19 29 20 25 21"/>
+  <book osisID="Sir" name="Sirach" abbrev="Sir" testament="OT" verses="30 18 31 35 18 37 39 22 23 34 34 18 32 27 20 31 31 33 28 31 31 31 37 37 29 27 33 30 31 27 37 25 33 26 23 29 34 39 42 32 29 26 36 27 31 23 31 28 18 31 38"/>
+  <book osisID="Isa" name="Isaiah" abbrev="Isa" testament="OT" verses="31 22 25 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24"/>
+  <book osisID="Jer" name="Jeremiah" abbrev="Jer" testament="OT" verses="19 37 25 31 31 30 34 22 26 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 21 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34"/>
+  <book osisID="Lam" name="Lamentations" abbrev="Lam" testament="OT" verses="22 22 66 22 22"/>
+  <book osisID="EpJer" name="Epistle of Jeremiah" abbrev="EpJer" testament="OT" verses="72"/>
+  <book osisID="Bar" name="Baruch" abbrev="Bar" testament="OT" verses="22 35 38 37 9"/>
+  <book osisID="Ezek" name="Ezekiel" abbrev="Ezek" testament="OT" verses="28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 49 32 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35"/>
+  <book osisID="Dan" name="Daniel" abbrev="Dan" testament="OT" verses="21 49 100 34 31 28 28 27 27 21 45 13 64 42"/>
+  <book osisID="Hos" name="Hosea" abbrev="Hos" testament="OT" verses="11 23 5 19 15 11 16 14 17 15 12 14 15 10"/>
+  <book osisID="Joel" name="Joel" abbrev="Joel" testament="OT" verses="20 32 21"/>
+  <book osisID="Amos" name="Amos" abbrev="Amos" testament="OT" verses="15 16 15 13 27 14 17 14 15"/>
+  <book osisID="Obad" name="Obadiah" abbrev="Obad" testament="OT" verses="21"/>
+  <book osisID="Jonah" name="Jonah" abbrev="Jonah" testament="OT" verses="16 11 10 11"/>
+  <book osisID="Mic" name="Micah" abbrev="Mic" testament="OT" verses="16 13 12 13 15 16 20"/>
+  <book osisID="Nah" name="Nahum" abbrev="Nah" testament="OT" verses="15 13 19"/>
+  <book osisID="Hab" name="Habakkuk" abbrev="Hab" testament="OT" verses="17 20 19"/>
+  <book osisID="Zeph" name="Zephaniah" abbrev="Zeph" testament="OT" verses="18 15 20"/>
+  <book osisID="Hag" name="Haggai" abbrev="Hag" testament="OT" verses="15 23"/>
+  <book osisID="Zech" name="Zechariah" abbrev="Zech" testament="OT" verses="21 13 10 14 11 15 14 23 17 12 17 14 9 21"/>
+  <book osisID="Mal" name="Malachi" abbrev="Mal" testament="OT" verses="14 17 18 6"/>
+  <book osisID="1Macc" name="I Maccabees" abbrev="1Macc" testament="OT" verses="64 70 60 61 68 63 50 32 73 89 74 53 53 49 41 24"/>
+  <book osisID="2Macc" name="II Maccabees" abbrev="2Macc" testament="OT" verses="36 33 40 50 27 31 42 36 29 38 38 45 26 46 39"/>
+  <book osisID="3Macc" name="III Maccabees" abbrev="3Macc" testament="OT" verses="25 24 22 16 36 37 20"/>
+  <book osisID="2Esd" name="II Esdras" abbrev="2Esd" testament="OT" verses="40 48 36 52 56 59 70 63 47 60 46 51 58 48 63 78"/>
+  <book osisID="Matt" name="Matthew" abbrev="Matt" testament="NT" verses="25 23 17 25 48 34 29 34 38 42 30 50 58 36 39 28 27 35 30 34 46 46 39 51 46 75 66 20"/>
+  <book osisID="Mark" name="Mark" abbrev="Mark" testament="NT" verses="45 28 35 41 43 56 37 38 50 52 33 44 37 72 47 20"/>
+  <book osisID="Luke" name="Luke" abbrev="Luke" testament="NT" verses="80 52 38 44 39 49 50 56 62 42 54 59 35 35 32 31 37 43 48 47 38 71 56 53"/>
+  <book osisID="John" name="John" abbrev="John" testament="NT" verses="51 25 36 54 47 71 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25"/>
+  <book osisID="Acts" name="Acts" abbrev="Acts" testament="NT" verses="26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 40 38 40 30 35 27 27 32 44 31"/>
+  <book osisID="Jas" name="James" abbrev="Jas" testament="NT" verses="27 26 18 17 20"/>
+  <book osisID="1Pet" name="I Peter" abbrev="1Pet" testament="NT" verses="25 25 22 19 14"/>
+  <book osisID="2Pet" name="II Peter" abbrev="2Pet" testament="NT" verses="21 22 18"/>
+  <book osisID="1John" name="I John" abbrev="1John" testament="NT" verses="10 29 24 21 21"/>
+  <book osisID="2John" name="II John" abbrev="2John" testament="NT" verses="13"/>
+  <book osisID="3John" name="III John" abbrev="3John" testament="NT" verses="15"/>
+  <book osisID="Jude" name="Jude" abbrev="Jude" testament="NT" verses="25"/>
+  <book osisID="Rom" name="Romans" abbrev="Rom" testament="NT" verses="32 29 31 25 21 23 25 39 33 21 36 21 14 26 33 24"/>
+  <book osisID="1Cor" name="I Corinthians" abbrev="1Cor" testament="NT" verses="31 16 23 21 13 20 40 13 27 33 34 31 13 40 58 24"/>
+  <book osisID="2Cor" name="II Corinthians" abbrev="2Cor" testament="NT" verses="24 17 18 18 21 18 16 24 15 18 32 21 13"/>
+  <book osisID="Gal" name="Galatians" abbrev="Gal" testament="NT" verses="24 21 29 31 26 18"/>
+  <book osisID="Eph" name="Ephesians" abbrev="Eph" testament="NT" verses="23 22 21 32 33 24"/>
+  <book osisID="Phil" name="Philippians" abbrev="Phil" testament="NT" verses="30 30 21 23"/>
+  <book osisID="Col" name="Colossians" abbrev="Col" testament="NT" verses="29 23 25 18"/>
+  <book osisID="1Thess" name="I Thessalonians" abbrev="1Thess" testament="NT" verses="10 20 13 18 28"/>
+  <book osisID="2Thess" name="II Thessalonians" abbrev="2Thess" testament="NT" verses="12 17 18"/>
+  <book osisID="1Tim" name="I Timothy" abbrev="1Tim" testament="NT" verses="20 15 16 16 25 21"/>
+  <book osisID="2Tim" name="II Timothy" abbrev="2Tim" testament="NT" verses="18 26 17 22"/>
+  <book osisID="Titus" name="Titus" abbrev="Titus" testament="NT" verses="16 15 15"/>
+  <book osisID="Phlm" name="Philemon" abbrev="Phlm" testament="NT" verses="25"/>
+  <book osisID="Heb" name="Hebrews" abbrev="Heb" testament="NT" verses="14 18 19 16 14 20 28 13 28 39 40 29 25"/>
+  <book osisID="Rev" name="Revelation of John" abbrev="Rev" testament="NT" verses="20 29 22 11 14 17 17 13 21 11 19 17 18 20 8 21 18 24 21 15 27 21"/>
+  <mapping to="KJVA">
+    <map from="Lev.14.55" to="Lev.14.55-Lev.14.56"/>
+    <map from="Num.13.1" to="Num.12.16"/>
+    <map from="Num.13.2" to="Num.13.1"/>
+    <map from="Num.30.1" to="Num.29.40"/>
+    <map from="Num.30.2" to="Num.30.1"/>
+    <map from="Josh.5.16" to="Josh.6.1"/>
+    <map from="Josh.6.1" to="Josh.6.2"/>
+    <map from="1Sam.24.1" to="1Sam.23.29"/>
+    <map from="1Sam.24.2" to="1Sam.24.1"/>
+    <map from="Job.39.31" to="Job.40.1"/>
+    <map from="Job.40.1" to="Job.40.6"/>
+    <map from="Job.40.20" to="Job.41.1"/>
+    <map from="Job.41.1" to="Job.41.9"/>
+    <map from="Ps.3.1" to="Ps.3.0"/>
+    <map from="Ps.4.1" to="Ps.4.0"/>
+    <map from="Ps.5.1" to="Ps.5.0"/>
+    <map from="Ps.6.1" to="Ps.6.0"/>
+    <map from="Ps.7.1" to="Ps.7.0"/>
+    <map from="Ps.8.1" to="Ps.8.0"/>
+    <map from="Ps.9.1" to="Ps.9.0"/>
+    <map from="Ps.9.22" to="Ps.10.1"/>
+    <map from="Ps.10.1" to="Ps.11.0-Ps.11.1"/>
+    <map from="Ps.11.1" to="Ps.12.0"/>
+    <map from="Ps.12.1" to="Ps.13.0"/>
+    <map from="Ps.12.6" to="Ps.13.5-Ps.13.6"/>
+    <map from="Ps.13.1" to="Ps.14.0-Ps.14.1"/>
+    <map from="Ps.14.1" to="Ps.15.0-Ps.15.1"/>
+    <map from="Ps.15.1" to="Ps.16.0-Ps.16.1"/>
+    <map from="Ps.16.1" to="Ps.17.0-Ps.17.1"/>
+    <map from="Ps.17.1" to="Ps.18.0"/>
+    <map from="Ps.18.1" to="Ps.19.0"/>
+    <map from="Ps.19.1" to="Ps.20.0"/>
+    <map from="Ps.20.1" to="Ps.21.0"/>
+    <map from="Ps.21.1" to="Ps.22.0"/>
+    <map from="Ps.22.1" to="Ps.23.0-Ps.23.1"/>
+    <map from="Ps.23.1" to="Ps.24.0-Ps.24.1"/>
+    <map from="Ps.24.1" to="Ps.25.0-Ps.25.1"/>
+    <map from="Ps.25.1" to="Ps.26.0-Ps.26.1"/>
+    <map from="Ps.26.1" to="Ps.27.0-Ps.27.1"/>
+    <map from="Ps.27.1" to="Ps.28.0-Ps.28.1"/>
+    <map from="Ps.28.1" to="Ps.29.0-Ps.29.1"/>
+    <map from="Ps.29.1" to="Ps.30.0"/>
+    <map from="Ps.30.1" to="Ps.31.0"/>
+    <map from="Ps.31.1" to="Ps.32.0-Ps.32.1"/>
+    <map from="Ps.32.1" to="Ps.33.0-Ps.33.1"/>
+    <map from="Ps.33.1" to="Ps.34.0"/>
+    <map from="Ps.34.1" to="Ps.35.0-Ps.35.1"/>
+    <map from="Ps.35.1" to="Ps.36.0"/>
+    <map from="Ps.36.1" to="Ps.37.0-Ps.37.1"/>
+    <map from="Ps.37.1" to="Ps.38.0"/>
+    <map from="Ps.38.1" to="Ps.39.0"/>
+    <map from="Ps.39.1" to="Ps.40.0"/>
+    <map from="Ps.40.1" to="Ps.41.0"/>
+    <map from="Ps.41.1" to="Ps.42.0"/>
+    <map from="Ps.42.0" to="Ps.43.0"/>
+    <map from="Ps.43.1" to="Ps.44.0"/>
+    <map from="Ps.44.1" to="Ps.45.0"/>
+    <map from="Ps.45.1" to="Ps.46.0"/>
+    <map from="Ps.46.1" to="Ps.47.0"/>
+    <map from="Ps.47.1" to="Ps.48.0"/>
+    <map from="Ps.48.1" to="Ps.49.0"/>
+    <map from="Ps.49.0" to="Ps.50.0"/>
+    <map from="Ps.50.1-Ps.50.2" to="Ps.51.0"/>
+    <map from="Ps.51.1-Ps.51.2" to="Ps.52.0"/>
+    <map from="Ps.52.1" to="Ps.53.0"/>
+    <map from="Ps.53.1-Ps.53.2" to="Ps.54.0"/>
+    <map from="Ps.54.1" to="Ps.55.0"/>
+    <map from="Ps.55.1" to="Ps.56.0"/>
+    <map from="Ps.56.1" to="Ps.57.0"/>
+    <map from="Ps.57.1" to="Ps.58.0"/>
+    <map from="Ps.58.1" to="Ps.59.0"/>
+    <map from="Ps.59.1-Ps.59.2" to="Ps.60.0"/>
+    <map from="Ps.60.1" to="Ps.61.0"/>
+    <map from="Ps.61.1" to="Ps.62.0"/>
+    <map from="Ps.62.1" to="Ps.63.0"/>
+    <map from="Ps.63.1" to="Ps.64.0"/>
+    <map from="Ps.64.1" to="Ps.65.0"/>
+    <map from="Ps.65.1" to="Ps.66.0-Ps.66.1"/>
+    <map from="Ps.66.1" to="Ps.67.0"/>
+    <map from="Ps.67.1" to="Ps.68.0"/>
+    <map from="Ps.68.1" to="Ps.69.0"/>
+    <map from="Ps.69.1" to="Ps.70.0"/>
+    <map from="Ps.70.0" to="Ps.71.0"/>
+    <map from="Ps.71.0" to="Ps.72.0"/>
+    <map from="Ps.72.0" to="Ps.73.0"/>
+    <map from="Ps.73.0" to="Ps.74.0"/>
+    <map from="Ps.74.1" to="Ps.75.0"/>
+    <map from="Ps.75.1" to="Ps.76.0"/>
+    <map from="Ps.76.1" to="Ps.77.0"/>
+    <map from="Ps.77.0" to="Ps.78.0"/>
+    <map from="Ps.78.0" to="Ps.79.0"/>
+    <map from="Ps.79.1" to="Ps.80.0"/>
+    <map from="Ps.80.1" to="Ps.81.0"/>
+    <map from="Ps.81.0" to="Ps.82.0"/>
+    <map from="Ps.82.1" to="Ps.83.0"/>
+    <map from="Ps.83.1" to="Ps.84.0"/>
+    <map from="Ps.84.1" to="Ps.85.0"/>
+    <map from="Ps.85.0" to="Ps.86.0"/>
+    <map from="Ps.86.1" to="Ps.87.0"/>
+    <map from="Ps.86.2" to="Ps.87.1-Ps.87.2"/>
+    <map from="Ps.87.1" to="Ps.88.0"/>
+    <map from="Ps.88.1" to="Ps.89.0"/>
+    <map from="Ps.89.1" to="Ps.90.0"/>
+    <map from="Ps.89.6" to="Ps.90.5-Ps.90.6"/>
+    <map from="Ps.90.0" to="Ps.91.0"/>
+    <map from="Ps.91.1" to="Ps.92.0"/>
+    <map from="Ps.92.0" to="Ps.93.0"/>
+    <map from="Ps.93.0" to="Ps.94.0"/>
+    <map from="Ps.94.0" to="Ps.95.0"/>
+    <map from="Ps.95.0" to="Ps.96.0"/>
+    <map from="Ps.96.0" to="Ps.97.0"/>
+    <map from="Ps.97.0" to="Ps.98.0"/>
+    <map from="Ps.98.0" to="Ps.99.0"/>
+    <map from="Ps.99.0" to="Ps.100.0"/>
+    <map from="Ps.100.0" to="Ps.101.0"/>
+    <map from="Ps.101.1" to="Ps.102.0"/>
+    <map from="Ps.102.0" to="Ps.103.0"/>
+    <map from="Ps.103.0" to="Ps.104.0"/>
+    <map from="Ps.104.0" to="Ps.105.0"/>
+    <map from="Ps.105.0" to="Ps.106.0"/>
+    <map from="Ps.106.0" to="Ps.107.0"/>
+    <map from="Ps.107.1" to="Ps.108.0"/>
+    <map from="Ps.108.0" to="Ps.109.0"/>
+    <map from="Ps.109.0" to="Ps.110.0"/>
+    <map from="Ps.110.0" to="Ps.111.0"/>
+    <map from="Ps.111.0-Ps.111.1" to="Ps.112.1"/>
+    <map from="Ps.112.0-Ps.112.1" to="Ps.113.1"/>
+    <map from="Ps.113.0" to="Ps.114.0"/>
+    <map from="Ps.113.9" to="Ps.115.1"/>
+    <map from="Ps.114.0" to="Ps.116.0"/>
+    <map from="Ps.115.1" to="Ps.116.10"/>
+    <map from="Ps.116.0" to="Ps.117.0"/>
+    <map from="Ps.117.0" to="Ps.118.0"/>
+    <map from="Ps.118.0" to="Ps.119.0"/>
+    <map from="Ps.119.0" to="Ps.120.0"/>
+    <map from="Ps.120.0" to="Ps.121.0"/>
+    <map from="Ps.121.0" to="Ps.122.0"/>
+    <map from="Ps.122.0" to="Ps.123.0"/>
+    <map from="Ps.123.0" to="Ps.124.0"/>
+    <map from="Ps.124.0" to="Ps.125.0"/>
+    <map from="Ps.125.0" to="Ps.126.0"/>
+    <map from="Ps.126.0" to="Ps.127.0"/>
+    <map from="Ps.127.0" to="Ps.128.0"/>
+    <map from="Ps.128.0" to="Ps.129.0"/>
+    <map from="Ps.129.0" to="Ps.130.0"/>
+    <map from="Ps.130.0" to="Ps.131.0"/>
+    <map from="Ps.131.0" to="Ps.132.0"/>
+    <map from="Ps.132.0" to="Ps.133.0"/>
+    <map from="Ps.133.0" to="Ps.134.0"/>
+    <map from="Ps.134.0-Ps.134.1" to="Ps.135.1"/>
+    <map from="Ps.135.0" to="Ps.136.0"/>
+    <map from="Ps.136.0" to="Ps.137.0"/>
+    <map from="Ps.137.0" to="Ps.138.0"/>
+    <map from="Ps.138.0" to="Ps.139.0"/>
+    <map from="Ps.139.1" to="Ps.140.0"/>
+    <map from="Ps.140.0" to="Ps.141.0"/>
+    <map from="Ps.141.0" to="Ps.142.0"/>
+    <map from="Ps.142.0" to="Ps.143.0"/>
+    <map from="Ps.143.0" to="Ps.144.0"/>
+    <map from="Ps.144.0" to="Ps.145.0"/>
+    <map from="Ps.145.0-Ps.145.1" to="Ps.146.1"/>
+    <map from="Ps.146.0-Ps.146.1" to="Ps.147.1"/>
+    <map from="Ps.147.1" to="Ps.147.12"/>
+    <map from="Ps.148.0-Ps.148.1" to="Ps.148.1"/>
+    <map from="Ps.149.0-Ps.149.1" to="Ps.149.1"/>
+    <map from="Ps.150.0-Ps.150.1" to="Ps.150.1"/>
+    <map from="Eccl.4.17" to="Eccl.5.1"/>
+    <map from="Eccl.5.1" to="Eccl.5.2"/>
+    <map from="Song.1.0" to="Song.1.1"/>
+    <map from="Song.7.1" to="Song.6.13"/>
+    <map from="Song.7.2" to="Song.7.1"/>
+    <map from="Dan.3.24" to="PrAzar.1.1"/>
+    <map from="Dan.3.52" to="PrAzar.1.29-PrAzar.1.30"/>
+    <map from="Dan.3.91" to="Dan.3.24"/>
+    <map from="Dan.3.98" to="Dan.4.1"/>
+    <map from="Dan.4.1" to="Dan.4.4"/>
+    <map from="Dan.13.1" to="Sus.1.1"/>
+    <map from="Dan.14.1" to="Bel.1.1"/>
+    <map from="Hos.14.1" to="Hos.13.16"/>
+    <map from="Hos.14.2" to="Hos.14.1"/>
+    <map from="Jonah.2.1" to="Jonah.1.17"/>
+    <map from="Jonah.2.2" to="Jonah.2.1"/>
+    <map from="Acts.19.40" to="Acts.19.40-Acts.19.41"/>
+    <map from="Rom.14.24" to="Rom.16.25"/>
+    <map from="2Cor.13.12" to="2Cor.13.12-2Cor.13.13"/>
+    <map from="3John.1.14-3John.1.15" to="3John.1.14"/>
+  </mapping>
+</versification>

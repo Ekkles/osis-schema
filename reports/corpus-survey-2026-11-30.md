@@ -80,3 +80,6 @@ R6, R8, R9 and R12 found nothing. With the exemption for `w` carrying `lemma` or
 | Not well-formed XML | — | 7 files |
 
 No fixed copy has more schema errors than its original. With no fixes requested, all 27 copies are the same XML as their originals (12 byte-for-byte; the rest differ only in how unchanged tags are spelled).
+
+## Versification names in use (7 December 2026)
+`refSystem` values in the 34 files: `Bible.KJV` (42 occurrences), `Bible` (9), `Bible.NRSVA` (3), `Bible.LXX` (2), and one each of `Bible.ISV`, `Bible.LXXEBREN` and `Bible.Tanach`. The last three name no registered system, so R10 warns on them. With the registry's books added to R5, the KJV edition that uses SWORD's `EsthGr` no longer draws 106 book-name warnings; `Ps151` (SWORD's name is `AddPs`) still does.

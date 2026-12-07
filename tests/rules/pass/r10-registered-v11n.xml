@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- R10: a registered system -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="Test" xml:lang="en">
+    <header><work osisWork="Test"><refSystem>Bible.Synodal</refSystem></work></header>
+    <div type="book" osisID="Gen"><chapter osisID="Gen.1"><verse osisID="Gen.1.1">a</verse></chapter></div>
+  </osisText>
+</osis>

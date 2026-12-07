@@ -40,6 +40,12 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - E7: `xml.xsd` is imported from a local copy (W3C's 2009 version, shipped beside the schema), so validation works offline.
 - The documentation link in the schema points to https://crosswire.org/osis/.
 
+### Versification registry (A2): `versification/`
+- One file per system for SWORD 1.9.0's 18 versification systems, plus `index.xml` and the schema `osisVersification.xsd`. Each file lists the books in order, the verses in every chapter, and the rules that map the system to KJVA.
+- Generated from SWORD's `include/canon*.h` by `tools/sword-canon-to-registry.py`.
+- Checked against the compiled SWORD library by `tools/sword/verify-registry.py`: the books, the verse counts and the KJVA mapping of all 612,000 verses match. GitHub Actions repeats the check on every push.
+- `versification/README.md` explains how the mapping rules are read, and lists the open questions (namespace, the GPL terms of SWORD's headers, the 2006 names SWORD lacks, Paratext `.vrs` conversion).
+
 ### Tools
 - `tools/osis-fix.py`: lists problems with line numbers in a tab-separated log and, on request, writes a fixed copy: milestones that only repeat their container's osisID, repeated note osisIDs, empty elements, bare `type` values, old schemaLocations. Tested in `tests/fix/` (exact expected output for each case).
 
@@ -59,13 +65,14 @@ ISO Schematron, XSLT 1.0 query binding. Run after XSD validation; `tools/check-r
 | R1 | every `sID` has exactly one matching `eID` on the same element name, later in the document; no `sID` reused; no `eID` without an `sID` (E3) | error |
 | R3 | `osisID` values are unique in the document | error |
 | R4 | a reference with no work prefix, into a book the document holds, points at an `osisID` that exists (both ends of a range) | warning |
-| R5 | book names come from the manual's Appendix C list (a warning until the versification registry gives each system its own list) | warning |
+| R5 | book names come from the manual's Appendix C list or the versification registry | warning |
 | R6 | a verse lies in the chapter its `osisID` names (container or milestoned chapters) | error |
 | R7 | `note`, `abbr`, `q`, `seg`, `title`, `w` and 14 other elements are not empty unless milestoned; a `w` carrying `lemma` or `morph` may be empty (#10, #11) | error |
 | R8 | at most one `divineName` in a `w` (#12) | error |
 | R9 | `chapter` inside `l`, `lg` or `list` only in milestone form (E4) | error |
+| R10 | a `refSystem` of the form `Bible.NAME` names a registered versification system or a name the 2006 manual reserved | warning |
 | R12 | `div` inside `verse` only in milestone form (E10) | error |
 
-Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition; R10 waits for the versification registry (A2); R11 waits for the textual-criticism elements (A3).
+Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition; R11 waits for the textual-criticism elements (A3).
 
 Known limits: R3 compares whole `osisID` values, so a duplicate inside a multi-value `osisID` is not caught. R4 skips space-separated lists of references.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registry xmlns="https://crosswire.org/osis/versification" source="SWORD 1.9.0">
+  <system name="KJV" file="KJV.xml" books="66" mappingRules="0"/>
+  <system name="Leningrad" file="Leningrad.xml" books="39" mappingRules="0"/>
+  <system name="MT" file="MT.xml" books="39" mappingRules="0"/>
+  <system name="KJVA" file="KJVA.xml" books="80" mappingRules="0"/>
+  <system name="NRSV" file="NRSV.xml" books="66" mappingRules="2"/>
+  <system name="NRSVA" file="NRSVA.xml" books="83" mappingRules="0"/>
+  <system name="Synodal" file="Synodal.xml" books="78" mappingRules="186"/>
+  <system name="SynodalProt" file="SynodalProt.xml" books="66" mappingRules="0"/>
+  <system name="Vulg" file="Vulg.xml" books="78" mappingRules="273"/>
+  <system name="German" file="German.xml" books="66" mappingRules="0"/>
+  <system name="Luther" file="Luther.xml" books="76" mappingRules="0"/>
+  <system name="Catholic" file="Catholic.xml" books="73" mappingRules="0"/>
+  <system name="Catholic2" file="Catholic2.xml" books="73" mappingRules="0"/>
+  <system name="LXX" file="LXX.xml" books="84" mappingRules="0"/>
+  <system name="Orthodox" file="Orthodox.xml" books="80" mappingRules="0"/>
+  <system name="Calvin" file="Calvin.xml" books="66" mappingRules="96"/>
+  <system name="DarbyFr" file="DarbyFr.xml" books="66" mappingRules="30"/>
+  <system name="Segond" file="Segond.xml" books="66" mappingRules="108"/>
+</registry>

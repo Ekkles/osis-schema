@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schema for the OSIS versification registry (OSIS 2.1.2, addition A2).
+  One file per versification system, plus index.xml. See versification/README.md.
+  Namespace proposed for the registry; to be confirmed with CrossWire.
+  Licence: the same terms as OSIS 2.1.1.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="https://crosswire.org/osis/versification"
+           targetNamespace="https://crosswire.org/osis/versification"
+           elementFormDefault="qualified">
+  <xs:element name="versification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="book" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="osisID" type="bookName" use="required"/>
+            <xs:attribute name="name" type="xs:string" use="required"/>
+            <xs:attribute name="abbrev" type="xs:string" use="optional"/>
+            <xs:attribute name="testament" use="required">
+              <xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="OT"/><xs:enumeration value="NT"/></xs:restriction></xs:simpleType>
+            </xs:attribute>
+            <!-- Verses in each chapter, in order: "31 25 24 ..." (the number of chapters is the length of the list). -->
+            <xs:attribute name="verses" use="required">
+              <xs:simpleType><xs:restriction><xs:simpleType><xs:list itemType="xs:nonNegativeInteger"/></xs:simpleType><xs:minLength value="1"/></xs:restriction></xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="mapping" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <!-- Rules in order. Their reading is given in README.md. -->
+              <xs:element name="map" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="from" type="verseRange" use="required"/>
+                  <xs:attribute name="to" type="verseRange" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="to" type="xs:NMTOKEN" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="name" type="xs:NMTOKEN" use="required"/>
+      <!-- The system this one's mapping rules lead to. -->
+      <xs:attribute name="base" type="xs:NMTOKEN" use="required"/>
+      <!-- Where the data came from. -->
+      <xs:attribute name="source" type="xs:string" use="optional"/>
+    </xs:complexType>
+    <xs:unique name="uniqueBook"><xs:selector xpath="book"/><xs:field xpath="@osisID"/></xs:unique>
+  </xs:element>
+  <xs:element name="registry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="system" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="name" type="xs:NMTOKEN" use="required"/>
+            <xs:attribute name="file" type="xs:string" use="required"/>
+            <xs:attribute name="books" type="xs:positiveInteger" use="required"/>
+            <xs:attribute name="mappingRules" type="xs:nonNegativeInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="source" type="xs:string" use="optional"/>
+    </xs:complexType>
+    <xs:unique name="uniqueSystem"><xs:selector xpath="system"/><xs:field xpath="@name"/></xs:unique>
+  </xs:element>
+  <xs:simpleType name="bookName">
+    <xs:restriction base="xs:string"><xs:pattern value="[\p{L}\p{N}_]+"/></xs:restriction>
+  </xs:simpleType>
+  <!-- Book.chapter.verse, or a range Book.chapter.verse-Book.chapter.verse; verse may be 0 (a psalm title). -->
+  <xs:simpleType name="verseRange">
+    <xs:restriction base="xs:string"><xs:pattern value="[\p{L}\p{N}_]+\.\d+\.\d+(-[\p{L}\p{N}_]+\.\d+\.\d+)?"/></xs:restriction>
+  </xs:simpleType>
+</xs:schema>
