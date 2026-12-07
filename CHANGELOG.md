@@ -46,6 +46,11 @@ Baseline: `schema/osisCore.2.1.2.xsd` started as an exact copy of CrossWire's `o
 - Checked against the compiled SWORD library by `tools/sword/verify-registry.py`: the books, the verse counts and the KJVA mapping of all 612,000 verses match. GitHub Actions repeats the check on every push.
 - `versification/README.md` explains how the mapping rules are read, and lists the open questions (namespace, the GPL terms of SWORD's headers, the 2006 names SWORD lacks, Paratext `.vrs` conversion).
 
+### Contributed versification systems
+- `tools/v11n.py`: define a system in a flat `.v11n` file (one line per book with its verse counts, optional mapping lines), check it, and build both a registry entry (`versification/contrib/<namespace>/`) and a SWORD header (`canon_user_<namespace>_<name>.h`). `from-vrs` converts Paratext `.vrs` books and verse counts; `export` turns a registered system back into a flat file.
+- `tools/sword/test-headers.py` compiles generated headers against libsword, registers them at run time and checks every verse's mapping. All 18 registered systems survive export and rebuild unchanged, and their rebuilt headers map identically in SWORD.
+- R10 accepts `Bible.x-NAME` for contributed systems.
+
 ### Tools
 - `tools/osis-fix.py`: lists problems with line numbers in a tab-separated log and, on request, writes a fixed copy: milestones that only repeat their container's osisID, repeated note osisIDs, empty elements, bare `type` values, old schemaLocations. Tested in `tests/fix/` (exact expected output for each case).
 
@@ -70,7 +75,7 @@ ISO Schematron, XSLT 1.0 query binding. Run after XSD validation; `tools/check-r
 | R7 | `note`, `abbr`, `q`, `seg`, `title`, `w` and 14 other elements are not empty unless milestoned; a `w` carrying `lemma` or `morph` may be empty (#10, #11) | error |
 | R8 | at most one `divineName` in a `w` (#12) | error |
 | R9 | `chapter` inside `l`, `lg` or `list` only in milestone form (E4) | error |
-| R10 | a `refSystem` of the form `Bible.NAME` names a registered versification system or a name the 2006 manual reserved | warning |
+| R10 | a `refSystem` of the form `Bible.NAME` names a registered versification system, a name the 2006 manual reserved, or a contributed `x-` system | warning |
 | R12 | `div` inside `verse` only in milestone form (E10) | error |
 
 Not yet implemented: R2 (milestone pairs crossing containers needlessly) needs a precise definition; R11 waits for the textual-criticism elements (A3).

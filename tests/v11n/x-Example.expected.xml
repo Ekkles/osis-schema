@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<versification xmlns="https://crosswire.org/osis/versification" name="x-Example" base="KJVA"
+               source="example: example.v11n">
+  <book osisID="Gen" name="Genesis" abbrev="Gen" testament="OT" verses="31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26"/>
+  <book osisID="Ps" name="Psalms" abbrev="Ps" testament="OT" verses="6 12 9"/>
+  <book osisID="1QS" name="Community Rule" abbrev="1QS" testament="OT" verses="26 25 26"/>
+  <mapping to="KJVA">
+    <map from="Ps.3.1" to="Ps.3.0"/>
+    <map from="Ps.3.2" to="Ps.3.1"/>
+  </mapping>
+</versification>

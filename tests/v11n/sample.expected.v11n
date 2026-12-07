@@ -1,0 +1,10 @@
+# name: x-Sample
+# base: KJVA
+# converted from sample.vrs
+Gen: 31 25 24
+Ps: 6 12 9
+Matt: 25 23
+# unknown book code XYZ: XYZ 1:3
+# The .vrs mapping lines below map to Paratext's Original versification, not KJVA.
+# Rewrite each as 'Book.c.v = Book.c.v' against KJVA, then remove the leading #.
+# PSA 3:1 = PSA 3:0

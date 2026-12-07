@@ -33,6 +33,33 @@ for n in $(grep -o 'system name="[^"]*"' versification/index.xml | cut -d'"' -f2
   grep -q "name=\"v11n\" value=\"'.* $n " rules/osisCore.2.1.2.sch || { echo "FAIL v11n  $n is missing from the rule file's list"; bad=1; }
 done
 
+# v11n.py: a good file checks clean and builds to the expected entry and header; a bad file fails;
+# a .vrs file converts to the expected flat file; every registered system survives export and rebuild unchanged.
+python3 tools/v11n.py check tests/v11n/example.v11n >/dev/null && echo "ok   v11n  check example.v11n" || { echo "FAIL v11n  check example.v11n"; bad=1; }
+python3 tools/v11n.py check tests/v11n/bad.v11n >/dev/null && { echo "FAIL v11n  bad.v11n passed"; bad=1; } || echo "ok   v11n  bad.v11n rejected"
+t=$(mktemp -d)
+python3 tools/v11n.py build tests/v11n/example.v11n --namespace example -o "$t" >/dev/null
+cmp -s "$t/example/x-Example.xml" tests/v11n/x-Example.expected.xml && cmp -s "$t/example/canon_user_example_x_Example.h" tests/v11n/canon_user_example_x_Example.expected.h \
+  && echo "ok   v11n  build example" || { echo "FAIL v11n  build example"; bad=1; }
+python3 tools/v11n.py from-vrs tests/v11n/sample.vrs --name x-Sample -o "$t/sample.v11n" >/dev/null
+sed -i 's/^# converted from .*/# converted from sample.vrs/' "$t/sample.v11n"
+cmp -s "$t/sample.v11n" tests/v11n/sample.expected.v11n && echo "ok   v11n  from-vrs" || { echo "FAIL v11n  from-vrs"; bad=1; }
+for f in versification/*.xml; do
+  n=$(basename "$f" .xml); [ "$n" = index ] && continue
+  python3 tools/v11n.py export "$f" -o "$t/$n.v11n" && python3 tools/v11n.py build "$t/$n.v11n" --namespace roundtrip -o "$t" >/dev/null 2>&1
+  python3 - "$f" "$t/roundtrip/$n.xml" <<'P' && echo "ok   v11n  round trip $n" || { echo "FAIL v11n  round trip $n"; bad=1; }
+import sys
+from xml.etree import ElementTree as ET
+Q = "{https://crosswire.org/osis/versification}"
+def L(p):
+    r = ET.parse(p).getroot()
+    return ([(b.get("osisID"), b.get("name"), b.get("testament"), b.get("verses")) for b in r.iter(Q + "book")],
+            [(m.get("from"), m.get("to")) for m in r.iter(Q + "map")])
+sys.exit(0 if L(sys.argv[1]) == L(sys.argv[2]) else 1)
+P
+done
+rm -rf "$t"
+
 # osis-fix.py: each tests/fix/<case>/ holds input.osis.xml, args and the exact expected output.
 if python3 -c "import lxml" 2>/dev/null; then
   for d in tests/fix/*/; do

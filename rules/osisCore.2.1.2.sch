@@ -104,11 +104,12 @@
   </sch:pattern>
 
   <sch:pattern id="versification">
-    <!-- R10: a refSystem of the form Bible.NAME names a registered versification system or a name the 2006 manual reserved.
+    <!-- R10: a refSystem of the form Bible.NAME names a registered versification system, a name the 2006 manual reserved,
+         or a contributed system (Bible.x-NAME, defined by a .v11n file published with the text).
          A warning: 2.1.1 allowed any value, and SWORD takes the versification from the module's .conf file. -->
     <sch:rule context="o:refSystem[starts-with(normalize-space(.), 'Bible.')]">
       <sch:let name="n" value="substring-after(normalize-space(.), 'Bible.')"/>
-      <sch:assert id="R10-1" role="warning" test="contains($v11n, concat(' ', $n, ' '))">
+      <sch:assert id="R10-1" role="warning" test="contains($v11n, concat(' ', $n, ' ')) or starts-with($n, 'x-')">
         R10: refSystem "<sch:value-of select="normalize-space(.)"/>" does not name a registered versification system.
       </sch:assert>
     </sch:rule>

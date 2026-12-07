@@ -9,6 +9,7 @@ document can name its system and software other than SWORD can map between syste
 | `index.xml` | the registered systems |
 | `<Name>.xml` | one system: its books in order, the verses in each chapter, and its mapping to KJVA |
 | `osisVersification.xsd` | the schema for these files |
+| `contrib/` | contributed systems, defined as flat `.v11n` files with `tools/v11n.py` (see `contrib/README.md`) |
 
 The 18 systems are SWORD 1.9.0's: Calvin, Catholic, Catholic2, DarbyFr, German, KJV, KJVA, LXX, Leningrad, Luther, MT,
 NRSV, NRSVA, Orthodox, Segond, Synodal, SynodalProt, Vulg. They are generated from SWORD's `include/canon*.h` by
