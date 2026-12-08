@@ -69,6 +69,20 @@ if python3 -c "import lxml" 2>/dev/null; then
     rm -rf "$out"
   done
 fi
+# osis-sword-prep.py: every A3 test document, converted, uses no A3 markup and validates against cw-latest.
+if python3 -c "import lxml" 2>/dev/null; then
+  cw=$(mktemp --suffix=.xsd -p schema); sed 's#http://www.w3.org/2001/xml.xsd#xml.xsd#' schema/osisCore.2.1.1-cw-latest.xsd > "$cw"
+  for f in tests/pass/a3-*.xml tests/sword/*.osis.xml; do
+    for mode in note variants; do
+      o=$(mktemp --suffix=.xml)
+      python3 tools/osis-sword-prep.py "$f" -o "$o" --app $mode >/dev/null
+      if xmllint --noout --schema "$cw" "$o" >/dev/null 2>&1 && ! grep -qE '<(supplied|gap|unclear|damage|app|lem|witness)[ />]' "$o"; then
+        echo "ok   prep  $f ($mode)"; else echo "FAIL prep  $f ($mode)"; bad=1; fi
+      rm -f "$o"
+    done
+  done
+  rm -f "$cw"
+fi
 # Manual: the 2.1.2 manual is rebuilt from the converted 2006 manual exactly, and its marked examples are valid.
 if python3 -c "import lxml" 2>/dev/null; then
   python3 tools/manual/build-manual.py --check && echo "ok   manual build" || { echo "FAIL manual build"; bad=1; }

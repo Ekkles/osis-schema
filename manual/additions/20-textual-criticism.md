@@ -119,4 +119,19 @@ So the verse in the first example of section 20.2 would be shown as:
 
 These conventions are a simplified form of the Leiden conventions used in editions of ancient texts, where square brackets also mark restored text.
 
-**SWORD 1.9.0.** `osis2mod` stores these elements in a module unchanged, but SWORD's display filters do not know them: they drop the tags and keep the words. Supplied text is then shown as if it survived, a gap disappears, and the readings of an `app` are run together in the text. SWORD's "Textual Variants" option acts only on its own markup, `seg type="x-variant"` with `subType="x-1"` or `"x-2"`, not on `app`. Until SWORD's filters follow this section, these elements should not be used in SWORD modules. The test is `tools/sword/tc-display.sh`, and its results are in `reports/sword-tc-display-2026-12-07.md`.
+**SWORD 1.9.0.** `osis2mod` stores these elements in a module unchanged, but SWORD's display filters do not know them: they drop the tags and keep the words. Supplied text is then shown as if it survived, a gap disappears, and the readings of an `app` are run together in the text. SWORD's "Textual Variants" option acts only on its own markup, `seg type="x-variant"` with `subType="x-1"` or `"x-2"`, not on `app`. Do not build a SWORD module from a document that uses these elements until SWORD's filters follow this section. In the meantime, build it from a copy prepared by `tools/osis-sword-prep.py`, which writes the elements as text and markup SWORD already shows:
+
+| Element | In the prepared copy |
+|---|---|
+| `supplied` | its text in square brackets |
+| `gap` | `[…]` (or another text, set with `--gap`) |
+| `unclear` | each letter with a dot below |
+| `damage` | plain text |
+| `app` | the printed reading in the text, and every reading with its witnesses in a footnote (`note type="variant"`). With `--app variants`, a unit of exactly two readings becomes SWORD's own `x-variant` pair instead, without its witnesses. |
+
+```
+tools/osis-sword-prep.py MyEdition.osis.xml -o MyEdition.sword.osis.xml
+osis2mod modules/texts/ztext/myedition MyEdition.sword.osis.xml -z -v KJV
+```
+
+The prepared copy is for building only: keep the original as the source. The test is `tools/sword/tc-display.sh`, its results are in `reports/sword-tc-display-2026-12-07.md`, and `tools/sword/check-sword-prep.sh` checks the prepared copy in SWORD on every change to the repository.

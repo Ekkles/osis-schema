@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y libsword-dev g++ pkg-config
+      - run: sudo apt-get update && sudo apt-get install -y libsword-dev libsword-utils g++ pkg-config python3-lxml
       - run: g++ -o dump tools/sword/dump-versification.cpp $(pkg-config --cflags --libs sword) && ./dump > sword-dump.tsv
       - run: python3 tools/sword/verify-registry.py versification sword-dump.tsv
       - name: generated SWORD headers work in SWORD (the example, and every registered system rebuilt from its flat file)
@@ -24,3 +24,5 @@ jobs:
           python3 tools/sword/test-headers.py /tmp/contrib/example
           python3 tools/sword/test-headers.py /tmp/contrib/roundtrip
           python3 tools/sword/test-headers.py versification/osis
+      - name: osis-sword-prep output displays correctly in SWORD (brackets, gaps, readings kept apart)
+        run: tools/sword/check-sword-prep.sh

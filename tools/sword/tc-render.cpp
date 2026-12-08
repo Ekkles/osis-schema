@@ -1,5 +1,5 @@
 // Render the TCTest module (tests/sword/tc-display.osis.xml) through SWORD's OSIS filters: raw, plain, XHTML,
-// HTMLHREF and RTF, then Isa 40:8 under each "Textual Variants" option. Built and run by tools/sword/tc-display.sh.
+// HTMLHREF and RTF, then Isa 40:6 and 40:8 under each "Textual Variants" option. Built and run by tools/sword/tc-display.sh.
 #include <swmgr.h>
 #include <swmodule.h>
 #include <markupfiltmgr.h>
@@ -21,12 +21,14 @@ int main(int argc, char **argv) {
       else std::cout << v << ": " << m->renderText().c_str() << "\n";
     }
   }
-  // variants option
+  // variants option, on Isa 40:6 (an app, or after --prep --app variants an x-variant pair) and 40:8 (x-variant)
   for (const char *opt : {"Primary Reading","Secondary Reading","All Readings"}) {
     SWMgr mgr(argv[1], true, new MarkupFilterMgr(FMT_PLAIN));
     mgr.setGlobalOption("Textual Variants", opt);
     SWModule *m = mgr.getModule("TCTest");
-    VerseKey k("Isa.40.8"); m->setKey(k);
-    std::cout << "variants=" << opt << " 8: " << m->renderText().c_str() << "\n";
+    for (int v : {6, 8}) {
+      VerseKey k("Isa.40.1"); k.setVerse(v); m->setKey(k);
+      std::cout << "variants=" << opt << " " << v << ": " << m->renderText().c_str() << "\n";
+    }
   }
 }

@@ -65,6 +65,7 @@ Optional elements with TEI's names and meanings. No document valid before is aff
 - `cert` is high, medium, low or unknown.
 - Rule R11: `wit` and `source` must name declared witnesses (error; libxml2 does not check ID references itself); a reading in a variation unit should say whose it is (warning). R7 now also covers empty `supplied`, `unclear`, `damage` and `lem`.
 - SWORD 1.9.0 check (`tools/sword/tc-display.sh`, `reports/sword-tc-display-2026-12-07.md`): `osis2mod` keeps the elements, but SWORD's display filters drop the tags and keep the words, so supplied text shows unmarked, gaps vanish and readings run together. SWORD's variants option acts only on `seg type="x-variant"`. The elements are not safe in SWORD modules until the filters support them.
+- `tools/osis-sword-prep.py` (interim, until SWORD's filters support A3): writes a build copy in which supplied text is bracketed, gaps are `[…]`, unclear letters carry a dot below, and an `app` keeps its printed reading in the text with every reading and its witnesses in a `note type="variant"` (or, with `--app variants`, SWORD's `x-variant` pair). The copy validates against cw-latest. `tools/sword/check-sword-prep.sh` checks the display in SWORD itself, in CI.
 - Display guidance is in the manual, section 20.5: supplied text in square brackets, a gap as an ellipsis, readings other than the printed one kept apart from the text.
 
 ### Reserved versification names

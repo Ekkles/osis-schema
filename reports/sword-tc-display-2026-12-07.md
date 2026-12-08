@@ -21,7 +21,11 @@ Run with `tools/sword/tc-display.sh`, which builds a module from `tests/sword/tc
 So, until SWORD's filters learn the new elements, a module that uses them would show reconstructed text as if it
 survived and run competing readings into the text. That is the silent merging the proposal rules out.
 
-## Output
+## Interim conversion
+`tools/osis-sword-prep.py` writes a copy that SWORD 1.9.0 displays correctly; `tools/sword/check-sword-prep.sh`
+checks it in SWORD (run with `tools/sword/tc-display.sh --prep` to see the output).
+
+## Output (the document as it is)
 ```
 SWORD 1.9.0
 ===== raw

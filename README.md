@@ -18,7 +18,7 @@ Released files will be published at `https://crosswire.org/osis/`.
 | `versification/` | the versification registry (A2): SWORD's 18 systems, one file each, with their mappings to KJVA |
 | `tests/` | must-pass and must-fail documents |
 | `manual/` | the user manual: the 2006 manual converted to Markdown, and the 2.1.2 edition with errata corrected and the 2.1.2 changes documented (see `manual/README.md`) |
-| `tools/` | `validate.sh` (runs all tests), `osis-fix.py` (finds and fixes common problems), `v11n.py` (defines a versification system from a flat file), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files), `manual/` (converts and builds the manual) |
+| `tools/` | `validate.sh` (runs all tests), `osis-fix.py` (finds and fixes common problems), `v11n.py` (defines a versification system from a flat file), `check-rules.py` (runs the rule file over OSIS files), `survey.py` (runs the schema and checks over a set of existing OSIS files), `osis-sword-prep.py` (an interim copy for SWORD of a document with textual-criticism markup), `manual/` (converts and builds the manual) |
 | `reports/` | survey results |
 
 ## Checking a document
@@ -48,6 +48,14 @@ A document is conformant OSIS 2.1.2 when it is valid against `schema/osisCore.2.
 Left for a person, and only reported: unclosed or unmatched milestones, repeated osisIDs on verses and chapters, verses outside their chapter, empty elements in the header, and files that are not well-formed XML.
 
 The copy is the same XML as the original apart from the fixes. Bytes outside the root element and Windows line endings are kept; inside, unchanged markup may be respelled (`<lb />` becomes `<lb/>`, single-quoted attributes become double-quoted). If the repository's schema is present, the tool also checks that the fixed copy has no more schema errors than the original, and logs it if it does.
+
+## Building a SWORD module from a document with textual-criticism markup
+SWORD 1.9.0 stores the A3 elements but shows only their words, so supplied text would look like surviving text and
+competing readings would run together (`reports/sword-tc-display-2026-12-07.md`). Until SWORD's filters support
+them, build the module from a copy made by `tools/osis-sword-prep.py`: supplied text in brackets, gaps as `[…]`,
+uncertain letters with a dot below, and other readings with their witnesses in footnotes (manual, section 20.5).
+
+    tools/osis-sword-prep.py MyEdition.osis.xml -o MyEdition.sword.osis.xml
 
 ## Licence
 The same terms as OSIS 2.1.1, carried forward unchanged. The 2.1.1 schema states: "While freely available for all purposes, it is requested that use of the schemas be acknowledged as appropriate and that problems or suggestions for improvements be forwarded to the project." W3C's `xml.xsd` keeps W3C's own terms.
