@@ -64,6 +64,7 @@ Optional elements with TEI's names and meanings. No document valid before is aff
 - `rdg type` gains `ketiv` and `qere` (#43); more than two variants are simply more `rdg` elements in one `app` (#44).
 - `cert` is high, medium, low or unknown.
 - Rule R11: `wit` and `source` must name declared witnesses (error; libxml2 does not check ID references itself); a reading in a variation unit should say whose it is (warning). R7 now also covers empty `supplied`, `unclear`, `damage` and `lem`.
+- SWORD 1.9.0 check (`tools/sword/tc-display.sh`, `reports/sword-tc-display-2026-12-07.md`): `osis2mod` keeps the elements, but SWORD's display filters drop the tags and keep the words, so supplied text shows unmarked, gaps vanish and readings run together. SWORD's variants option acts only on `seg type="x-variant"`. The elements are not safe in SWORD modules until the filters support them.
 - Display guidance is in the manual, section 20.5: supplied text in square brackets, a gap as an ellipsis, readings other than the printed one kept apart from the text.
 
 ### Reserved versification names

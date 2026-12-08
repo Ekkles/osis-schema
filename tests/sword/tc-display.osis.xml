@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A3 display check: the textual-criticism elements, and SWORD's own variant markup (Isa 40:8), for tools/sword/tc-display.sh -->
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="TCTest" xml:lang="en">
+    <header><work osisWork="TCTest"><title>TC test</title><witness ID="MT">MT</witness><witness ID="Q1QIsaa">1QIsa<hi type="super">a</hi></witness><refSystem>Bible.KJV</refSystem></work></header>
+    <div type="book" osisID="Isa"><chapter osisID="Isa.40">
+<verse osisID="Isa.40.1">Comfort <supplied reason="lost" source="MT">ye, comfort ye</supplied> my people.</verse>
+<verse osisID="Isa.40.2">Speak <gap reason="lost" extent="3" unit="words"/> to Jerusalem.</verse>
+<verse osisID="Isa.40.3">make <unclear reason="damage">s</unclear>traight <damage agent="hole">in the desert</damage>.</verse>
+<verse osisID="Isa.40.4"><supplied sID="s1" reason="lost"/>Every valley</verse>
+<verse osisID="Isa.40.5">shall be exalted<supplied eID="s1"/>.</verse>
+<verse osisID="Isa.40.6">A voice says: <app><lem wit="MT">and he said</lem><rdg wit="Q1QIsaa">and I said</rdg></app>, What shall I cry?</verse>
+<verse osisID="Isa.40.8">A voice says: <seg type="x-variant" subType="x-1">and he said</seg><seg type="x-variant" subType="x-2">and I said</seg>.</verse>
+<verse osisID="Isa.40.7"><app><rdg type="ketiv" wit="MT">wʾmr</rdg><rdg type="qere" wit="MT">wʾmrh</rdg></app> what shall I cry</verse>
+    </chapter></div>
+  </osisText>
+</osis>

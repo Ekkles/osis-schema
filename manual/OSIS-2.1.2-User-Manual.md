@@ -3329,7 +3329,7 @@ So the verse in the first example of section 20.2 would be shown as:
 
 These conventions are a simplified form of the Leiden conventions used in editions of ancient texts, where square brackets also mark restored text.
 
-**To verify in SWORD.** How SWORD's OSIS filters and `osis2mod` handle elements they do not know has not been checked. If they pass the content through as plain text, supplied text would be shown unmarked until the filters learn these elements, and encoders should know that before using them in a module. This is a question for sword-devel.
+**SWORD 1.9.0.** `osis2mod` stores these elements in a module unchanged, but SWORD's display filters do not know them: they drop the tags and keep the words. Supplied text is then shown as if it survived, a gap disappears, and the readings of an `app` are run together in the text. SWORD's "Textual Variants" option acts only on its own markup, `seg type="x-variant"` with `subType="x-1"` or `"x-2"`, not on `app`. Until SWORD's filters follow this section, these elements should not be used in SWORD modules. The test is `tools/sword/tc-display.sh`, and its results are in `reports/sword-tc-display-2026-12-07.md`.
 
 ## 21. The versification registry
 
